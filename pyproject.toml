@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "causalityindex"
+version = "1.2.0"
+description = "Public thin Python SDK and remote MCP v2 client for CausalityIndex — Break the Story Shield with Causality Laws."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "mcp>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+causalityindex-mcp = "causalityindex_sdk.mcp_proxy:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["causalityindex_sdk*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

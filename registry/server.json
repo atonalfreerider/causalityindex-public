@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.atonalfreerider/causalityindex",
+  "title": "CausalityIndex",
+  "description": "Break the Story Shield with Causality Laws: 291 executable laws, calibrated p10/p50/p90 base-rate forecasts, 152-node supply-halt counterfactuals, Story-Shield market/CEO debiasing, and SHA-256 verifiable benchmarks.",
+  "version": "1.2.0",
+  "repository": {
+    "url": "https://github.com/atonalfreerider/causalityindex-public",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "causalityindex",
+      "version": "1.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CAUSALITYINDEX_API_URL",
+          "description": "Hosted CausalityIndex API endpoint.",
+          "isRequired": false,
+          "default": "https://api.causalityindex.com"
+        },
+        {
+          "name": "CAUSALITYINDEX_API_KEY",
+          "description": "Optional API key for Pro / Enterprise quotas and private overlays.",
+          "isRequired": false
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.causalityindex.com/mcp"
+    }
+  ]
+}

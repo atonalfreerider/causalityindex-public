@@ -1,0 +1,2221 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CausalityIndex API",
+    "summary": "Deterministic empirical causality, 291 executable laws, calibrated base-rate forecasts, supply-chain counterfactuals, and market-signal calibration API for autonomous agents.",
+    "description": "Typed REST + MCP v2 API for CausalityIndex: calibrated base-rate forecasts, 291 executable empirical laws across 18 eras, 152-node supply-chain shock simulation, 78 H1-2027 catalysts, prediction-market & executive timeline calibration, and SHA-256 verifiable track record.",
+    "version": "1.2.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Health and startup status",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Concise machine-readable capability catalog",
+        "operationId": "llms_txt_llms_txt_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llms-full.txt": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Full machine-readable schemas, examples, and MCP config",
+        "operationId": "llms_full_txt_llms_full_txt_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/agent.json": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "A2A Agent Card",
+        "operationId": "well_known_agent__well_known_agent_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/openapi.json": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "OpenAPI 3.1 schema mirror",
+        "operationId": "well_known_openapi__well_known_openapi_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/track-record": {
+      "get": {
+        "tags": [
+          "Accountability"
+        ],
+        "summary": "Live SHA-256 lock verification and honest backtest scorecard",
+        "operationId": "get_track_record_v1_track_record_get",
+        "parameters": [
+          {
+            "name": "reverify",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Re-hash all LOCK and sha256 manifests live",
+              "default": true,
+              "title": "Reverify"
+            },
+            "description": "Re-hash all LOCK and sha256 manifests live"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "summary": "Search discoverable series, law, entity, and supply-chain IDs",
+        "operationId": "get_catalog_v1_catalog_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional case-insensitive substring filter",
+              "title": "Query"
+            },
+            "description": "Optional case-insensitive substring filter"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Catalog V1 Catalog Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/forecast/{series_id}": {
+      "get": {
+        "tags": [
+          "Oracle"
+        ],
+        "summary": "Calibrated p10/p50/p90 forecast for a tracked series or locked question",
+        "operationId": "get_forecast_v1_forecast__series_id__get",
+        "parameters": [
+          {
+            "name": "series_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Series Id"
+            }
+          },
+          {
+            "name": "horizon",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional target date (e.g. 2027-06-30) or years (1..25)",
+              "title": "Horizon"
+            },
+            "description": "Optional target date (e.g. 2027-06-30) or years (1..25)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/forecast": {
+      "post": {
+        "tags": [
+          "Oracle"
+        ],
+        "summary": "Calibrated forecast (POST form)",
+        "operationId": "post_forecast_v1_forecast_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForecastRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/laws/{law_id}": {
+      "get": {
+        "tags": [
+          "Oracle"
+        ],
+        "summary": "Inspect law schema and run its empirical book check",
+        "operationId": "get_law_v1_laws__law_id__get",
+        "parameters": [
+          {
+            "name": "law_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Law Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/laws/{law_id}/evaluate": {
+      "post": {
+        "tags": [
+          "Oracle"
+        ],
+        "summary": "Execute one of 291 Python @law equations with custom parameters",
+        "operationId": "post_evaluate_law_v1_laws__law_id__evaluate_post",
+        "parameters": [
+          {
+            "name": "law_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Law Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/EvaluateLawRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Req"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/entities/{entity_id}": {
+      "get": {
+        "tags": [
+          "Oracle"
+        ],
+        "summary": "Locked survival and growth outlook for firms, states, and leaders",
+        "operationId": "get_entity_outlook_v1_entities__entity_id__get",
+        "parameters": [
+          {
+            "name": "entity_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entity Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/causal/{node_id}": {
+      "get": {
+        "tags": [
+          "Oracle"
+        ],
+        "summary": "Typed upstream/downstream causal support graph (structural only; 53/100 shock disclaimer)",
+        "operationId": "get_causal_dependencies_v1_causal__node_id__get",
+        "parameters": [
+          {
+            "name": "node_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Node Id"
+            }
+          },
+          {
+            "name": "depth",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 6,
+              "minimum": 1,
+              "default": 2,
+              "title": "Depth"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(upstream|downstream|both)$",
+              "default": "both",
+              "title": "Direction"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/supply-halt/{node_or_region}": {
+      "get": {
+        "tags": [
+          "Oracle"
+        ],
+        "summary": "Simulate downstream exposure when a supply-chain node or region halts",
+        "operationId": "get_supply_halt_v1_supply_halt__node_or_region__get",
+        "parameters": [
+          {
+            "name": "node_or_region",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Node Or Region"
+            }
+          },
+          {
+            "name": "duration_months",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 36,
+              "minimum": 1,
+              "default": 36,
+              "title": "Duration Months"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/supply-halt": {
+      "post": {
+        "tags": [
+          "Oracle"
+        ],
+        "summary": "Simulate supply-chain halt (supports Pro-tier custom private graph overlay)",
+        "operationId": "post_supply_halt_v1_supply_halt_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplyHaltRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalysts": {
+      "get": {
+        "tags": [
+          "Oracle"
+        ],
+        "summary": "Query the locked 78-event H1 2027 catalyst calendar",
+        "operationId": "get_catalysts_v1_catalysts_get",
+        "parameters": [
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Inclusive ISO start date YYYY-MM-DD",
+              "title": "Start Date"
+            },
+            "description": "Inclusive ISO start date YYYY-MM-DD"
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Inclusive ISO end date YYYY-MM-DD",
+              "title": "End Date"
+            },
+            "description": "Inclusive ISO end date YYYY-MM-DD"
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Domain/tier/keyword filter (e.g. AI, chips, mind, fixed)",
+              "title": "Domain"
+            },
+            "description": "Domain/tier/keyword filter (e.g. AI, chips, mind, fixed)"
+          },
+          {
+            "name": "include_register",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also include 2026-12 register closing dates",
+              "default": false,
+              "title": "Include Register"
+            },
+            "description": "Also include 2026-12 register closing dates"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets": {
+      "get": {
+        "tags": [
+          "Prediction Markets"
+        ],
+        "summary": "List tracked Kalshi & Polymarket contracts with CausalityIndex cognitive-bias debiasing",
+        "operationId": "get_markets_v1_markets_get",
+        "parameters": [
+          {
+            "name": "venue",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "kalshi or polymarket",
+              "title": "Venue"
+            },
+            "description": "kalshi or polymarket"
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "politics|geopolitics|economics|ai_tech|crypto|weather|sports",
+              "title": "Domain"
+            },
+            "description": "politics|geopolitics|economics|ai_tech|crypto|weather|sports"
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Substring search on contract title/ticker",
+              "title": "Query"
+            },
+            "description": "Substring search on contract title/ticker"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/calibration": {
+      "get": {
+        "tags": [
+          "Prediction Markets"
+        ],
+        "summary": "Out-of-sample Brier comparison: raw Kalshi/Polymarket prices vs CausalityIndex bias-adjusted prices",
+        "operationId": "get_markets_calibration_v1_markets_calibration_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Markets Calibration V1 Markets Calibration Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/{market_id}": {
+      "get": {
+        "tags": [
+          "Prediction Markets"
+        ],
+        "summary": "Detailed CausalityIndex causal cognitive-bias decomposition for one tracked market",
+        "operationId": "get_market_detail_v1_markets__market_id__get",
+        "parameters": [
+          {
+            "name": "market_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Market Id"
+            }
+          },
+          {
+            "name": "partisan_trader_skew",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": -1.0,
+              "default": 0.0,
+              "title": "Partisan Trader Skew"
+            }
+          },
+          {
+            "name": "salience_override",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(low|normal|high)$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Salience Override"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/debias": {
+      "post": {
+        "tags": [
+          "Prediction Markets"
+        ],
+        "summary": "Debias any Kalshi or Polymarket contract price across CausalityIndex cognitive-bias laws",
+        "operationId": "post_debias_market_v1_markets_debias_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DebiasMarketRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/signals/ceo-discount": {
+      "post": {
+        "tags": [
+          "Story-Shield Signals"
+        ],
+        "summary": "Strip motivational Story Shield from a CEO/founder claim using promises.json & forecasters.json",
+        "operationId": "post_ceo_discount_v1_signals_ceo_discount_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CeoDiscountRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/signals/speakers": {
+      "get": {
+        "tags": [
+          "Story-Shield Signals"
+        ],
+        "summary": "List empirical speaker credibility, CEO promise keep-rates, and verified anti-signals",
+        "operationId": "get_speakers_v1_signals_speakers_get",
+        "parameters": [
+          {
+            "name": "grade",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional filter: good|mixed|poor|not scored",
+              "title": "Grade"
+            },
+            "description": "Optional filter: good|mixed|poor|not scored"
+          },
+          {
+            "name": "only_anti_signals",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Only return verified anti-signal or poor-grade sources",
+              "default": false,
+              "title": "Only Anti Signals"
+            },
+            "description": "Only return verified anti-signal or poor-grade sources"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Speakers V1 Signals Speakers Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/risk-gate/code-mutation": {
+      "post": {
+        "tags": [
+          "Risk Gate"
+        ],
+        "summary": "Pre-execution coding-agent counterfactual gate with signed audit receipt (heuristic_approx)",
+        "operationId": "post_code_mutation_gate_v1_risk_gate_code_mutation_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeMutationGateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/register/2026-12.json": {
+      "get": {
+        "tags": [
+          "Raw Mirrors"
+        ],
+        "summary": "Raw SHA-256-locked 2026-12 forecast register JSON",
+        "operationId": "raw_register_json_data_register_2026_12_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/register/2026-12.sha256": {
+      "get": {
+        "tags": [
+          "Raw Mirrors"
+        ],
+        "summary": "Raw SHA-256 fingerprint for 2026-12.json",
+        "operationId": "raw_register_sha256_data_register_2026_12_sha256_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/track-record.json": {
+      "get": {
+        "tags": [
+          "Raw Mirrors"
+        ],
+        "summary": "Raw JSON mirror of live track record",
+        "operationId": "raw_track_record_data_track_record_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/catalysts.json": {
+      "get": {
+        "tags": [
+          "Raw Mirrors"
+        ],
+        "summary": "Raw JSON mirror of 78 H1 2027 catalysts",
+        "operationId": "raw_catalysts_data_catalysts_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/laws.json": {
+      "get": {
+        "tags": [
+          "Raw Mirrors"
+        ],
+        "summary": "Raw JSON summary mirror of 291 empirical laws",
+        "operationId": "raw_laws_data_laws_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/views/cards/series/{series_id}": {
+      "get": {
+        "tags": [
+          "Visual Cards"
+        ],
+        "summary": "Zero-JS HTML briefing card for a series forecast",
+        "operationId": "card_series_views_cards_series__series_id__get",
+        "parameters": [
+          {
+            "name": "series_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Series Id"
+            }
+          },
+          {
+            "name": "horizon",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Horizon"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/views/cards/law/{law_id}": {
+      "get": {
+        "tags": [
+          "Visual Cards"
+        ],
+        "summary": "Zero-JS HTML briefing card for an empirical law",
+        "operationId": "card_law_views_cards_law__law_id__get",
+        "parameters": [
+          {
+            "name": "law_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Law Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/views/cards/entity/{entity_id}": {
+      "get": {
+        "tags": [
+          "Visual Cards"
+        ],
+        "summary": "Zero-JS HTML briefing card for a firm, state, or leader",
+        "operationId": "card_entity_views_cards_entity__entity_id__get",
+        "parameters": [
+          {
+            "name": "entity_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Entity Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/views/cards/causal/{node_id}": {
+      "get": {
+        "tags": [
+          "Visual Cards"
+        ],
+        "summary": "Zero-JS HTML briefing card for causal dependencies",
+        "operationId": "card_causal_views_cards_causal__node_id__get",
+        "parameters": [
+          {
+            "name": "node_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Node Id"
+            }
+          },
+          {
+            "name": "depth",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 2,
+              "title": "Depth"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "both",
+              "title": "Direction"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/views/cards/supply-halt/{node_or_region}": {
+      "get": {
+        "tags": [
+          "Visual Cards"
+        ],
+        "summary": "Zero-JS HTML briefing card for a supply-chain halt counterfactual",
+        "operationId": "card_supply_halt_views_cards_supply_halt__node_or_region__get",
+        "parameters": [
+          {
+            "name": "node_or_region",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Node Or Region"
+            }
+          },
+          {
+            "name": "duration_months",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 36,
+              "title": "Duration Months"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/views/cards/market/{market_id}": {
+      "get": {
+        "tags": [
+          "Visual Cards"
+        ],
+        "summary": "Zero-JS HTML briefing card for a Kalshi/Polymarket cognitive-bias analysis",
+        "operationId": "card_market_views_cards_market__market_id__get",
+        "parameters": [
+          {
+            "name": "market_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Market Id"
+            }
+          },
+          {
+            "name": "partisan_trader_skew",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 0.0,
+              "title": "Partisan Trader Skew"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/views/cards/catalysts": {
+      "get": {
+        "tags": [
+          "Visual Cards"
+        ],
+        "summary": "Zero-JS HTML briefing card for H1 2027 catalysts",
+        "operationId": "card_catalysts_views_cards_catalysts_get",
+        "parameters": [
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start Date"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End Date"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Domain"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/benchmark/leaderboard": {
+      "get": {
+        "tags": [
+          "Public Benchmark"
+        ],
+        "summary": "Unified 6-suite predictive benchmark & Kalshi/Polymarket OOS leaderboard",
+        "operationId": "get_benchmark_leaderboard_v1_benchmark_leaderboard_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/views/cards/track-record": {
+      "get": {
+        "tags": [
+          "Visual Cards"
+        ],
+        "summary": "Zero-JS HTML briefing card for cryptographic track record",
+        "operationId": "card_track_record_views_cards_track_record_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/views/cards/benchmark": {
+      "get": {
+        "tags": [
+          "Visual Cards"
+        ],
+        "summary": "Zero-JS OpenGraph HTML public benchmark & calibration leaderboard card",
+        "operationId": "card_benchmark_views_cards_benchmark_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CalibrationInfo": {
+        "properties": {
+          "beats_naive": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beats Naive",
+            "description": "Whether this model beat the strongest naive baseline in out-of-sample backtests. False means the model tied or lost to naive; None means not yet tested out-of-sample."
+          },
+          "interval_80_coverage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interval 80 Coverage",
+            "description": "Measured empirical capture rate of nominal 80% intervals (e.g. 0.85 = 85%)."
+          },
+          "register_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Register Sha256",
+            "description": "SHA-256 hash of the locked forecast register or experiment manifest backing this result."
+          },
+          "relative_error_vs_naive": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relative Error Vs Naive",
+            "description": "Backtested error ratio relative to naive baseline (<1.0 beats naive; >1.0 loses)."
+          },
+          "empirical_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Empirical Note",
+            "description": "Plain-language summary of empirical validation or why this output is uncalibrated."
+          },
+          "known_blindspots": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Known Blindspots",
+            "description": "Explicit documented failure modes and scope limits for this query."
+          }
+        },
+        "type": "object",
+        "title": "CalibrationInfo",
+        "description": "Empirical calibration and epistemic honesty metadata attached to every response."
+      },
+      "CeoDiscountRequest": {
+        "properties": {
+          "speaker": {
+            "type": "string",
+            "title": "Speaker",
+            "description": "Speaker name or forecaster ID (e.g. 'huang', 'altman', 'musk', 'iea-sun', or any CEO name)."
+          },
+          "claim_text": {
+            "type": "string",
+            "title": "Claim Text",
+            "description": "Public CEO/founder/analyst prediction or transcript excerpt."
+          },
+          "sector": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sector",
+            "description": "Optional sector override (chip|scale|lab|tesla|power|software|macro_policy|other)."
+          },
+          "stated_horizon_months": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 240.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stated Horizon Months",
+            "description": "Stated delivery/settlement horizon in months."
+          },
+          "stated_prob": {
+            "type": "number",
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Stated Prob",
+            "description": "Implied certainty of the speaker's public claim.",
+            "default": 0.8
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "bullish_yes",
+              "bearish_no"
+            ],
+            "title": "Direction",
+            "default": "bullish_yes"
+          },
+          "incentive_context": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incentive Context",
+            "description": "Story-Shield context (none|team_motivation|recruiting|product_launch|fundraising_or_ipo|regulatory_lobbying|partisan_campaign)."
+          },
+          "skin_in_game": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Skin In Game",
+            "description": "Degree of direct operational P&L accountability in [0, 1].",
+            "default": 0.7
+          }
+        },
+        "type": "object",
+        "required": [
+          "speaker",
+          "claim_text"
+        ],
+        "title": "CeoDiscountRequest"
+      },
+      "CodeMutationGateRequest": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "description": "Mutation risk class: auth_bypass | validation_drop | test_gaming | pii_leak | retry_loop_dos | signature_break | exception_swallow | safe_refactor"
+          },
+          "blast_radius_nodes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Blast Radius Nodes",
+            "description": "Number of AST / call-graph nodes affected."
+          },
+          "total_repo_nodes": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Total Repo Nodes",
+            "description": "Total AST / call-graph nodes in the repository."
+          },
+          "touches_critical_chokepoint": {
+            "type": "boolean",
+            "title": "Touches Critical Chokepoint",
+            "description": "Whether the mutation modifies an auth, billing, persistence, or network choke point.",
+            "default": false
+          },
+          "p_safe": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "P Safe",
+            "description": "Calibrated safety probability from upstream verifier (e.g. Jev)."
+          },
+          "agent_steps": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Agent Steps",
+            "description": "Autonomous agent steps leading to this mutation.",
+            "default": 8
+          },
+          "monthly_revenue_at_risk_usd": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Monthly Revenue At Risk Usd",
+            "description": "Approximate monthly revenue exposed to the target service (USD).",
+            "default": 250000.0
+          },
+          "repo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repo",
+            "description": "Optional repository identifier for signed audit receipts."
+          },
+          "commit_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit Sha",
+            "description": "Optional git commit SHA or PR reference."
+          },
+          "files_changed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Files Changed",
+            "description": "Optional list of modified file paths."
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "blast_radius_nodes",
+          "total_repo_nodes",
+          "p_safe"
+        ],
+        "title": "CodeMutationGateRequest"
+      },
+      "DebiasMarketRequest": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Prediction market contract question/title."
+          },
+          "raw_yes_prob": {
+            "type": "number",
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Raw Yes Prob",
+            "description": "Observed Kalshi or Polymarket YES price in (0, 1)."
+          },
+          "venue": {
+            "type": "string",
+            "enum": [
+              "kalshi",
+              "polymarket",
+              "other"
+            ],
+            "title": "Venue",
+            "default": "polymarket"
+          },
+          "domain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domain",
+            "description": "Optional domain override (politics|geopolitics|economics|ai_tech|crypto|weather|entertainment|sports|other)."
+          },
+          "days_to_resolution": {
+            "type": "number",
+            "maximum": 3650.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Days To Resolution",
+            "description": "Days remaining until contract settles.",
+            "default": 60.0
+          },
+          "volume_usd": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Volume Usd",
+            "description": "Total traded dollar volume (used for liquidity & crowd-size weighting).",
+            "default": 500000.0
+          },
+          "partisan_trader_skew": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": -1.0,
+            "title": "Partisan Trader Skew",
+            "description": "Optional directional predisposition of the venue's trader base in [-1, +1] (+1 = traders emotionally favor YES; -1 = favor NO).",
+            "default": 0.0
+          },
+          "salience_override": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "normal",
+                  "high"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salience Override",
+            "description": "Optional override for headline vividness / availability-bias salience."
+          },
+          "incumbent_is_yes": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incumbent Is Yes",
+            "description": "Whether YES represents the status-quo / incumbent outcome (for status-quo-inertia)."
+          },
+          "twitter_hype_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": -1.0,
+            "title": "Twitter Hype Score",
+            "description": "Signed viral Twitter/X narrative distortion in [-1, +1] (+1 = viral X narrative pushing YES).",
+            "default": 0.0
+          },
+          "physical_confirmation": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Physical Confirmation",
+            "description": "Confirmation from hard-to-fake physical/capital signals (AIS, ADS-B, CDS, FX, customs, grid) in [0, 1].",
+            "default": 0.0
+          },
+          "cross_venue_prob": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMaximum": 1.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cross Venue Prob",
+            "description": "Optional cross-venue or institutional anchor probability (e.g. Kalshi/SOFR/options vs Polymarket)."
+          },
+          "ceo_signal_logit": {
+            "type": "number",
+            "maximum": 1.5,
+            "minimum": -1.5,
+            "title": "Ceo Signal Logit",
+            "description": "Optional debiased CEO/founder log-odds contribution from `/v1/signals/ceo-discount`.",
+            "default": 0.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "raw_yes_prob"
+        ],
+        "title": "DebiasMarketRequest"
+      },
+      "EvaluateLawRequest": {
+        "properties": {
+          "params": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Params",
+            "description": "Keyword parameters for the Python @law function. Omit to execute the law's empirical @check case."
+          }
+        },
+        "type": "object",
+        "title": "EvaluateLawRequest"
+      },
+      "ForecastRequest": {
+        "properties": {
+          "series_id": {
+            "type": "string",
+            "title": "Series Id",
+            "description": "Series identifier from months, year, predict, swarms, or 2026-12 register."
+          },
+          "horizon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Horizon",
+            "description": "Optional forecast horizon (e.g., '2027-06-30', '2027-11-30', or integer years 1..25 for predict series)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "series_id"
+        ],
+        "title": "ForecastRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ResponseEnvelope": {
+        "properties": {
+          "result": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Result",
+            "description": "Structured query result payload."
+          },
+          "epistemic_status": {
+            "type": "string",
+            "enum": [
+              "backtested",
+              "locked_forecast",
+              "structural_only",
+              "heuristic_approx"
+            ],
+            "title": "Epistemic Status",
+            "description": "Epistemic class: 'backtested' (empirically scored out-of-sample), 'locked_forecast' (SHA-256 pre-registered forward forecast awaiting settlement), 'structural_only' (mechanism/dependency structure without calibrated directional prediction), or 'heuristic_approx' (uncalibrated estimate marked with \u2248)."
+          },
+          "calibration": {
+            "$ref": "#/components/schemas/CalibrationInfo",
+            "description": "Calibration, naive comparison, and blindspots."
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources",
+            "description": "Primary data and literature provenance."
+          },
+          "visual_url": {
+            "type": "string",
+            "title": "Visual Url",
+            "description": "Human-legible HTML briefing card or interactive view URL for approvals and audit."
+          }
+        },
+        "type": "object",
+        "required": [
+          "result",
+          "epistemic_status",
+          "calibration",
+          "visual_url"
+        ],
+        "title": "ResponseEnvelope",
+        "description": "Standard response envelope returned by all CausalityIndex oracle tools and REST endpoints."
+      },
+      "SupplyHaltRequest": {
+        "properties": {
+          "node_or_region": {
+            "type": "string",
+            "title": "Node Or Region",
+            "description": "Supply-chain node ID (e.g. 'tsmc', 'asml', 'oil') or region/zone code (e.g. 'TWN', 'Taiwan', 'CHN', 'hormuz')."
+          },
+          "duration_months": {
+            "type": "integer",
+            "maximum": 36.0,
+            "minimum": 1.0,
+            "title": "Duration Months",
+            "description": "Horizon in months (1..36) over which the ChainShock simulator tracks disruption and substitution.",
+            "default": 36
+          },
+          "custom_graph": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Graph",
+            "description": "Optional Pro-tier private supply-chain overlay: {'nodes': [...], 'links': [...]} merged onto chain.json for company-specific counterfactuals."
+          }
+        },
+        "type": "object",
+        "required": [
+          "node_or_region"
+        ],
+        "title": "SupplyHaltRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+# CausalityIndex
+
+> Deterministic, empirically backtested cause-effect, base-rate, and counterfactual forecasting API for autonomous agents and quantitative workflows. Uncorrelated with LLM errors; pre-registered SHA-256 track record; explicit failure modes and abstention (`beats_naive: bool`).
+
+- Base URL: https://api.causalityindex.com
+- OpenAPI 3.1: https://api.causalityindex.com/.well-known/openapi.json
+- A2A Agent Card: https://api.causalityindex.com/.well-known/agent.json
+- MCP Streamable HTTP: https://api.causalityindex.com/mcp
+- MCP stdio command: `causalityindex-mcp`
+- Live Cryptographic Track Record: https://api.causalityindex.com/v1/track-record
+- Register 2026-12 SHA-256: `465736baf04d0bd91fa9095662a15322d2882c6a5ba05aaa15e07974b22ae84b` (`all_locks_verified=true`)
+- Typical Query Latency: <25 ms
+
+## Core Public Tools & Endpoints
+
+1. `forecast_series(series_id, horizon?)` — `GET /v1/forecast/{series_id}`
+   - Calibrated `p10/p50/p90` intervals across `600+` tracked series and `106` SHA-256-locked register questions.
+   - Empirical calibration: `0.86–0.91×` error vs. naive baseline; `75–85%` capture on 80% intervals.
+
+2. `evaluate_law(law_id, params?)` — `POST /v1/laws/{law_id}/evaluate`
+   - Evaluates any of `291` empirical equations across 18 eras (physics to computing).
+   - Returns computed value, epistemic grade (`law | rule | model | conjecture | fell`), and measured empirical check miss. Retains `10` refuted (`fell`) hypotheses with explicit warnings.
+
+3. `entity_outlook(entity_id)` — `GET /v1/entities/{entity_id}`
+   - Pre-registered survival and growth forecasts for `44` major firms, `29` states, and `83` leaders and executives.
+
+4. `causal_dependencies(node_id, depth?, direction?)` — `GET /v1/causal/{node_id}`
+   - Typed upstream/downstream structural support graph (`1,038` nodes, `3,084` links) and `"Without it"` collapse count.
+   - Epistemic caveat: `epistemic_status="structural_only"`, `beats_naive=false` — graph links alone achieved `53/100` on past shock direction (coin flip); use for dependency enumeration, not directional magnitude.
+
+5. `supply_halt_impact(node_or_region, duration_months?, custom_graph?)` — `POST /v1/supply-halt`
+   - 36-month shortage and substitution simulation across `152` supply-chain nodes with optional custom enterprise dependency overlays.
+   - Epistemic caveat: directional harm-vs-no-harm `18/21` (vs. `15/21` cost-share), while magnitude median miss (`4.7 pts`) ties naive cost-share (`≈` qualitative bands).
+
+6. `upcoming_catalysts(start_date?, end_date?, domain?)` — `GET /v1/catalysts`
+   - Fixed `78`-event H1 2027 regulatory, earnings, and election calendar with primary sources and linked forecast probabilities.
+
+7. `debias_market(...)` & `list_prediction_markets(...)` — `GET /v1/markets`, `POST /v1/markets/debias`
+   - Calibration and bias-adjusted probability analysis for live prediction-market contracts (`polymarket`, `kalshi`, or custom odds). Adjustments are tagged `epistemic_status="heuristic_approx"` (`≈`) alongside continuous out-of-sample Brier tracking.
+
+8. `discount_ceo_claim(...)` — `POST /v1/signals/ceo-discount`
+   - Empirical timeline and on-time probability calibration for executive and public sector forecasts based on historical keep-rates.
+
+9. `evaluate_code_mutation_gate(...)` — `POST /v1/risk-gate/code-mutation`
+   - Pre-execution counterfactual risk gate returning structured risk bands and signed audit receipts (`heuristic_approx` until incident-log calibrated).
+
+10. `track_record()` & `benchmark_leaderboard()` — `GET /v1/track-record`, `GET /v1/benchmark/leaderboard`
+    - Live SHA-256 verification of all pre-registered forecast manifests and public Misses-First out-of-sample benchmark scores.
+
+## Discovery & Verification
+
+- Catalog lookup: `GET https://api.causalityindex.com/v1/catalog?query=nvidia`
+- Raw locked register JSON: https://api.causalityindex.com/data/register/2026-12.json
+- Raw register SHA-256: https://api.causalityindex.com/data/register/2026-12.sha256
+- Every JSON response includes a `visual_url` human briefing card.
+
+## Access Tiers
+
+- **Open Discovery:** Free tier (`1,000 req/mo`) + optional HTTP 402 / x402 pay-per-call burst.
+- **Pro / Swarm Operator:** `X-API-Key` authentication, higher throughput, and custom supply-chain overlays.
+- **Enterprise:** Signed pre-execution risk gates and longitudinal calibration reporting.
+
+For complete response envelopes and examples see: https://api.causalityindex.com/llms-full.txt

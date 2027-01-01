@@ -1,0 +1,634 @@
+# CausalityIndex
+
+> Deterministic, empirically backtested cause-effect, base-rate, and counterfactual forecasting API for autonomous agents and quantitative workflows. Uncorrelated with LLM errors; pre-registered SHA-256 track record; explicit failure modes and abstention (`beats_naive: bool`).
+
+- Base URL: https://api.causalityindex.com
+- OpenAPI 3.1: https://api.causalityindex.com/.well-known/openapi.json
+- A2A Agent Card: https://api.causalityindex.com/.well-known/agent.json
+- MCP Streamable HTTP: https://api.causalityindex.com/mcp
+- MCP stdio command: `causalityindex-mcp`
+- Live Cryptographic Track Record: https://api.causalityindex.com/v1/track-record
+- Register 2026-12 SHA-256: `465736baf04d0bd91fa9095662a15322d2882c6a5ba05aaa15e07974b22ae84b` (`all_locks_verified=true`)
+- Typical Query Latency: <25 ms
+
+## Core Public Tools & Endpoints
+
+1. `forecast_series(series_id, horizon?)` — `GET /v1/forecast/{series_id}`
+   - Calibrated `p10/p50/p90` intervals across `600+` tracked series and `106` SHA-256-locked register questions.
+   - Empirical calibration: `0.86–0.91×` error vs. naive baseline; `75–85%` capture on 80% intervals.
+
+2. `evaluate_law(law_id, params?)` — `POST /v1/laws/{law_id}/evaluate`
+   - Evaluates any of `291` empirical equations across 18 eras (physics to computing).
+   - Returns computed value, epistemic grade (`law | rule | model | conjecture | fell`), and measured empirical check miss. Retains `10` refuted (`fell`) hypotheses with explicit warnings.
+
+3. `entity_outlook(entity_id)` — `GET /v1/entities/{entity_id}`
+   - Pre-registered survival and growth forecasts for `44` major firms, `29` states, and `83` leaders and executives.
+
+4. `causal_dependencies(node_id, depth?, direction?)` — `GET /v1/causal/{node_id}`
+   - Typed upstream/downstream structural support graph (`1,038` nodes, `3,084` links) and `"Without it"` collapse count.
+   - Epistemic caveat: `epistemic_status="structural_only"`, `beats_naive=false` — graph links alone achieved `53/100` on past shock direction (coin flip); use for dependency enumeration, not directional magnitude.
+
+5. `supply_halt_impact(node_or_region, duration_months?, custom_graph?)` — `POST /v1/supply-halt`
+   - 36-month shortage and substitution simulation across `152` supply-chain nodes with optional custom enterprise dependency overlays.
+   - Epistemic caveat: directional harm-vs-no-harm `18/21` (vs. `15/21` cost-share), while magnitude median miss (`4.7 pts`) ties naive cost-share (`≈` qualitative bands).
+
+6. `upcoming_catalysts(start_date?, end_date?, domain?)` — `GET /v1/catalysts`
+   - Fixed `78`-event H1 2027 regulatory, earnings, and election calendar with primary sources and linked forecast probabilities.
+
+7. `debias_market(...)` & `list_prediction_markets(...)` — `GET /v1/markets`, `POST /v1/markets/debias`
+   - Calibration and bias-adjusted probability analysis for live prediction-market contracts (`polymarket`, `kalshi`, or custom odds). Adjustments are tagged `epistemic_status="heuristic_approx"` (`≈`) alongside continuous out-of-sample Brier tracking.
+
+8. `discount_ceo_claim(...)` — `POST /v1/signals/ceo-discount`
+   - Empirical timeline and on-time probability calibration for executive and public sector forecasts based on historical keep-rates.
+
+9. `evaluate_code_mutation_gate(...)` — `POST /v1/risk-gate/code-mutation`
+   - Pre-execution counterfactual risk gate returning structured risk bands and signed audit receipts (`heuristic_approx` until incident-log calibrated).
+
+10. `track_record()` & `benchmark_leaderboard()` — `GET /v1/track-record`, `GET /v1/benchmark/leaderboard`
+    - Live SHA-256 verification of all pre-registered forecast manifests and public Misses-First out-of-sample benchmark scores.
+
+## Discovery & Verification
+
+- Catalog lookup: `GET https://api.causalityindex.com/v1/catalog?query=nvidia`
+- Raw locked register JSON: https://api.causalityindex.com/data/register/2026-12.json
+- Raw register SHA-256: https://api.causalityindex.com/data/register/2026-12.sha256
+- Every JSON response includes a `visual_url` human briefing card.
+
+## Access Tiers
+
+- **Open Discovery:** Free tier (`1,000 req/mo`) + optional HTTP 402 / x402 pay-per-call burst.
+- **Pro / Swarm Operator:** `X-API-Key` authentication, higher throughput, and custom supply-chain overlays.
+- **Enterprise:** Signed pre-execution risk gates and longitudinal calibration reporting.
+
+For complete response envelopes and examples see: https://api.causalityindex.com/llms-full.txt
+
+---
+
+## Standard Response Envelope (All Endpoints & MCP Tools)
+
+Every query returns the exact same envelope:
+
+```json
+{
+  "result": {},
+  "epistemic_status": "backtested | locked_forecast | structural_only | heuristic_approx",
+  "calibration": {
+    "beats_naive": true,
+    "interval_80_coverage": 0.85,
+    "register_sha256": "...",
+    "relative_error_vs_naive": 0.91,
+    "empirical_note": "...",
+    "known_blindspots": ["..."]
+  },
+  "sources": ["..."],
+  "visual_url": "https://api.causalityindex.com/views/cards/..."
+}
+```
+
+### Epistemic Status Semantics
+
+- `backtested`: Scored out-of-sample on historical clocks/panels; check `calibration.beats_naive` and `calibration.interval_80_coverage`.
+- `locked_forecast`: Pre-registered in a SHA-256-locked manifest before outcomes occurred; awaiting settlement date.
+- `structural_only`: Dependency mechanism or theoretical model (`graph.json` 53/100 shock direction; `model`/`conjecture`/`fell` laws). Do not treat as a calibrated directional forecast.
+- `heuristic_approx`: Uncalibrated heuristic or expert consensus (`≈`); never conflated with backtested forecasts.
+
+## MCP Client Configuration
+
+```json
+{
+  "mcpServers": {
+    "causalityindex-stdio": {
+      "command": "causalityindex-mcp",
+      "args": [
+        "--transport",
+        "stdio"
+      ]
+    },
+    "causalityindex-http": {
+      "type": "streamable-http",
+      "url": "https://api.causalityindex.com/mcp"
+    }
+  }
+}
+```
+
+## Example 1: `forecast_series("metr-50-nov")`
+
+```json
+{
+  "result": {
+    "series_id": "metr-50-nov",
+    "corpus": "months_h1_2027",
+    "name": "Longest task a machine finishes",
+    "full_name": "Length of task finished half of the time (METR, November 2026 pooled estimate)",
+    "group": "Machines",
+    "tier": "mind",
+    "unit": "minutes",
+    "scale": "log",
+    "as_of": "2026-09-03",
+    "horizon": "2027-06-30",
+    "current_value": 2416.0,
+    "p10": 2416.0,
+    "p25": 3381.0,
+    "p50": 4600.0,
+    "p75": 9599.0,
+    "p90": 21420.0,
+    "unhalved_law_middle": 8757.0,
+    "rule_used": "fades",
+    "rule_description": "Our rule: it goes on, but more slowly each month; after a year half as fast.",
+    "naive_baseline": {
+      "method": "stays_as_now",
+      "value": 2416.0,
+      "model_vs_naive_backtest_ratio": 0.91
+    },
+    "context_note": "If METR's pace of November 2026 simply goes on, it is 174 hours at the end of June. METR is unsure of the last record itself: anything from 13 to 2,645 hours.",
+    "linked_questions": [
+      "fortnight"
+    ],
+    "history_points_count": 12
+  },
+  "epistemic_status": "locked_forecast",
+  "calibration": {
+    "beats_naive": true,
+    "interval_80_coverage": 0.85,
+    "register_sha256": "d8eea7cdceabd8c50b97c0895ee01b2dc9b28ed134e6edfdaa2b22f68a9f11ef",
+    "relative_error_vs_naive": 0.91,
+    "empirical_note": "Backtested across 565 past 6-month cases (140 series): 0.91 error relative to best naive baseline; 80% intervals captured 85% of actuals with fast-jump halving (80% raw).",
+    "known_blindspots": [
+      "Cannot foresee exogenous regime turns, policy bans, or sudden lab breakthroughs.",
+      "Series selection bias: tracked lines are selected because they grew recently, so medians may skew high.",
+      "Fast-jump halving applied (change 31): raw law pointed to 8757.0 minutes; historical fast jumps delivered ~50% of projected leap."
+    ]
+  },
+  "sources": [
+    "METR, capability update of 20 November 2026 and its chart files",
+    "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+  ],
+  "visual_url": "https://api.causalityindex.com/views/cards/series/metr-50-nov"
+}
+```
+
+## Example 2: `evaluate_law("kepler-newton", {"a": 1.495978707e11, "M": 1.98841e30})`
+
+```json
+{
+  "result": {
+    "law_id": "kepler-newton",
+    "name": "How long a planet needs for a round",
+    "title": "Kepler's third law, by Newton's gravity",
+    "who": "Kepler 1619; Newton 1687",
+    "era": "planets",
+    "tier": "matter",
+    "forms": [
+      "pull"
+    ],
+    "grade": "law",
+    "why_grade": "It gave the paths of planets, moons and spacecraft for three centuries and was used to find Neptune in 1846. The small rest at Mercury is Einstein's, and near very heavy things his law takes over.",
+    "equation": "P² = 4π² a³ / (G M)",
+    "says": "The further out a planet is, the longer its round, and by how much is fixed.",
+    "foretells": "Where a planet, a moon or a satellite will be, and how heavy the thing is that it goes round.",
+    "holds": "Two bodies, slow against light, far from very heavy things.",
+    "breaks": "Close to black holes and, by a hair, at Mercury; and wherever a third body pulls noticeably too.",
+    "function_name": "period",
+    "function_doc": "Seconds for one round at distance a (m) round a mass M (kg).",
+    "parameters": [
+      {
+        "name": "a",
+        "required": true,
+        "default": null,
+        "kind": "positional_or_keyword"
+      },
+      {
+        "name": "M",
+        "required": true,
+        "default": null,
+        "kind": "positional_or_keyword"
+      }
+    ],
+    "symbols": [
+      {
+        "sign": "P",
+        "means": "time for one round",
+        "unit": "s"
+      },
+      {
+        "sign": "a",
+        "means": "half the long axis of the path",
+        "unit": "m"
+      },
+      {
+        "sign": "M",
+        "means": "mass in the middle",
+        "unit": "kg"
+      },
+      {
+        "sign": "G",
+        "means": "strength of gravity",
+        "unit": "m³/(kg s²)"
+      }
+    ],
+    "evaluation_mode": "custom_params",
+    "params_used": {
+      "a": 149597870700.0,
+      "M": 1.98841e+30
+    },
+    "value": 31558194.994301,
+    "empirical_check": {
+      "predicted": 164.895,
+      "measured": 164.79,
+      "error": 0,
+      "unit": "years",
+      "miss_percent": 0.06,
+      "sigmas": null,
+      "fitted": false
+    }
+  },
+  "epistemic_status": "backtested",
+  "calibration": {
+    "beats_naive": true,
+    "interval_80_coverage": null,
+    "register_sha256": "52334755348c7a69af0ef133fe1f760d891d628b60d3f963a2db39ed9c27c87f",
+    "relative_error_vs_naive": null,
+    "empirical_note": "Grade='law'; measured check miss=0.06% (fitted=False). Across 39 historical clocks, externally measured laws beat naive in 67% vs 27% for curve fits.",
+    "known_blindspots": [
+      "Breaks where: Close to black holes and, by a hair, at Mercury; and wherever a third body pulls noticeably too.",
+      "Ends at: chaos: tiny errors grow until computed paths are of no use after some tens of millions of years"
+    ]
+  },
+  "sources": [
+    "CausalityIndex empirical law library (planets)",
+    "CausalityIndex law registry v1.2"
+  ],
+  "visual_url": "https://api.causalityindex.com/views/cards/law/kepler-newton"
+}
+```
+
+## Example 3: `causal_dependencies("choke-point", depth=1, direction="downstream")`
+
+```json
+{
+  "result": {
+    "node": {
+      "id": "choke-point",
+      "name": "When one supplier stops",
+      "kind": "law",
+      "tier": 2,
+      "level": "",
+      "size": 0.102,
+      "says": "A stop costs its users little if others can stand in, and as much as is missing if nothing can."
+    },
+    "direction": "downstream",
+    "depth": 1,
+    "without_it_collapse": {
+      "total_downstream_nodes": 668,
+      "downstream_laws": 0
+    },
+    "upstream_count": 0,
+    "downstream_count": 21,
+    "upstream_nodes": [],
+    "upstream_edges": [],
+    "downstream_nodes": [
+      {
+        "id": "critical-middleman",
+        "name": "No way round, you collect",
+        "kind": "rule",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.0577,
+        "says": "Whoever cannot be gone round takes most of the gain; with a rival, little."
+      },
+      {
+        "id": "firm:*leader-killed-or-captured",
+        "name": "Losing the top leader",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.051,
+        "says": "Terrorist groups whose leader is killed or captured die sooner, especially young ones."
+      },
+      {
+        "id": "firm:*lender-in-trouble",
+        "name": "A bank in trouble",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.077,
+        "says": "Firms whose banks were hurt in 2008 borrowed less and cut more jobs."
+      },
+      {
+        "id": "firm:*lose-co-inventor",
+        "name": "Death of a close co-inventor",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.06,
+        "says": "Inventors who lose a partner produce noticeably less for years."
+      },
+      {
+        "id": "firm:*one-big-buyer",
+        "name": "Relying on few big buyers",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.051,
+        "says": "For young firms, living off a few big customers raises the risk of distress."
+      },
+      {
+        "id": "firm:*power-cuts",
+        "name": "Frequent power cuts",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.06,
+        "says": "Power shortages cut factories' sales, worst for those without their own generator."
+      },
+      {
+        "id": "firm:*routines-and-local-support",
+        "name": "Settled routines and local backing",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.051,
+        "says": "Groups with clear offices and community support survive losing their leader."
+      },
+      {
+        "id": "firm:*specialist-worker-gone",
+        "name": "Sudden death of a specialist",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.06,
+        "says": "Losing a specialised worker is costly because outsiders cannot simply replace them."
+      },
+      {
+        "id": "firm:*supply-chain-glitch",
+        "name": "A broken supply chain",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.06,
+        "says": "Firms announcing supply failures sell less, spend more and do not soon recover."
+      },
+      {
+        "id": "firm:taken-over",
+        "name": "Being taken over",
+        "kind": "drive",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.1273,
+        "says": "Swallowed, sued or bound by rules."
+      },
+      {
+        "id": "good:access",
+        "name": "Being let in",
+        "kind": "good",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.106,
+        "says": "Proof of who it is, so that a gate opens."
+      },
+      {
+        "id": "good:making",
+        "name": "Remote making & physical-digital",
+        "kind": "good",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.09,
+        "says": "Zero-headcount brands pairing software IP with contract-manufactured physical goods."
+      },
+      {
+        "id": "good:tools",
+        "name": "Tools and actions",
+        "kind": "good",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.178,
+        "says": "A browser, a mailbox, a key to other programs."
+      },
+      {
+        "id": "person:*widowhood",
+        "name": "Losing a husband or wife",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.06,
+        "says": "Widowed people are more often and more strongly lonely than others."
+      },
+      {
+        "id": "state:*choke-points",
+        "name": "Cutting rivals off from supplies",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.043,
+        "says": "Cutting others off hurts them a little, costs the sender and teaches ways round."
+      },
+      {
+        "id": "state:*many-trade-partners",
+        "name": "Trade spread over many partners",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.06,
+        "says": "Wide trade with the world can make war with one neighbour more likely."
+      },
+      {
+        "id": "state:*nimby-zoning-asset-shield",
+        "name": "Blocking housing behind preservation stories",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.077,
+        "says": "Incumbent homeowners block new housing behind nostalgic or environmental story shields to protect property values and exclude poorer entrants, widening inequality and suppressing aggregate output."
+      },
+      {
+        "id": "state:*spending-cuts-in-slump",
+        "name": "Spending cuts in a slump",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.077,
+        "says": "Spending cuts made in a slump shrink output more than in good times."
+      },
+      {
+        "id": "state:*un-sanctions",
+        "name": "Sanctions by the United Nations",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.077,
+        "says": "United Nations sanctions slow the growth of the country they hit."
+      },
+      {
+        "id": "swarm:*host-default-block",
+        "name": "Web hosts blocking by default",
+        "kind": "cause",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.051,
+        "says": "A large web network now blocks agents by default on advert pages of new sites."
+      },
+      {
+        "id": "swarm:cut-off",
+        "name": "Cut off",
+        "kind": "drive",
+        "tier": 2,
+        "hop": 1,
+        "size": 0.0992,
+        "says": "Blocked at the gate, banned by the terms."
+      }
+    ],
+    "downstream_edges": [
+      {
+        "from": "choke-point",
+        "to": "critical-middleman",
+        "kind": "stands",
+        "why": "There is no second road."
+      },
+      {
+        "from": "choke-point",
+        "to": "firm:taken-over",
+        "kind": "stands",
+        "why": "Who holds what it needs, holds it."
+      },
+      {
+        "from": "choke-point",
+        "to": "swarm:cut-off",
+        "kind": "stands",
+        "why": "One gate can shut it out."
+      },
+      {
+        "from": "choke-point",
+        "to": "person:*widowhood",
+        "kind": "works",
+        "why": "Nobody can stand in for the closest companion."
+      },
+      {
+        "from": "choke-point",
+        "to": "firm:*power-cuts",
+        "kind": "works",
+        "why": "When the power stops, nothing can stand in."
+      },
+      {
+        "from": "choke-point",
+        "to": "firm:*supply-chain-glitch",
+        "kind": "works",
+        "why": "If one part is missing, everything waits."
+      },
+      {
+        "from": "choke-point",
+        "to": "firm:*lender-in-trouble",
+        "kind": "works",
+        "why": "When one bank stops, no other steps in."
+      },
+      {
+        "from": "choke-point",
+        "to": "firm:*specialist-worker-gone",
+        "kind": "works",
+        "why": "Nobody outside can stand in for rare skill."
+      },
+      {
+        "from": "choke-point",
+        "to": "firm:*lose-co-inventor",
+        "kind": "works",
+        "why": "Nobody else can stand in for the partner."
+      },
+      {
+        "from": "choke-point",
+        "to": "firm:*one-big-buyer",
+        "kind": "works",
+        "why": "If one buyer stops, nobody stands in."
+      },
+      {
+        "from": "choke-point",
+        "to": "firm:*leader-killed-or-captured",
+        "kind": "works",
+        "why": "Nobody can stand in for the leader."
+      },
+      {
+        "from": "choke-point",
+        "to": "firm:*routines-and-local-support",
+        "kind": "works",
+        "why": "Losing one matters little if others stand in."
+      },
+      {
+        "from": "choke-point",
+        "to": "swarm:*host-default-block",
+        "kind": "works",
+        "why": "There is no other door to those sites."
+      },
+      {
+        "from": "choke-point",
+        "to": "state:*un-sanctions",
+        "kind": "works",
+        "why": "Nobody is allowed to stand in for lost partners."
+      },
+      {
+        "from": "choke-point",
+        "to": "state:*spending-cuts-in-slump",
+        "kind": "works",
+        "why": "No other buyer stands in when the state stops."
+      },
+      {
+        "from": "choke-point",
+        "to": "state:*many-trade-partners",
+        "kind": "works",
+        "why": "One lost partner matters little when others stand in."
+      },
+      {
+        "from": "choke-point",
+        "to": "state:*choke-points",
+        "kind": "works",
+        "why": "A stop hurts as long as nobody stands in."
+      },
+      {
+        "from": "choke-point",
+        "to": "state:*nimby-zoning-asset-shield",
+        "kind": "works",
+        "why": "Local veto power blocks poorer entrants from moving in."
+      },
+      {
+        "from": "choke-point",
+        "to": "good:tools",
+        "kind": "works",
+        "why": "The platform behind the tool can close it."
+      },
+      {
+        "from": "choke-point",
+        "to": "good:access",
+        "kind": "works",
+        "why": "One gate can shut it out."
+      },
+      {
+        "from": "choke-point",
+        "to": "good:making",
+        "kind": "works",
+        "why": "Physical tooling and brand resist instant copying."
+      }
+    ],
+    "shock_direction_disclaimer": "STRUCTURAL MECHANISM ONLY: In out-of-sample testing on 71 past shocks (208 readings), traversing these links alone predicted shock direction only 53/100 (coin flip; THEORY-5.md §4). Use this graph to enumerate what depends on what, not to predict net shock direction."
+  },
+  "epistemic_status": "structural_only",
+  "calibration": {
+    "beats_naive": false,
+    "interval_80_coverage": null,
+    "register_sha256": null,
+    "relative_error_vs_naive": null,
+    "empirical_note": "Link traversal alone achieved 53/100 directional accuracy on 71 past shocks (208 readings), statistically indistinguishable from a coin flip (71 historical shocks, 208 readings). Links document structural necessity ('cannot do without'), where 81/100 links align chronologically with deep time.",
+    "known_blindspots": [
+      "53/100 historical shock-direction accuracy (coin flip) — do NOT treat graph traversal as a directional shock forecast.",
+      "Shocks push multiple wants/fears simultaneously with opposite signs; the graph omits relative elasticity magnitudes.",
+      "Adding bare 'good news / bad news' label lifted accuracy to 63–71/100, matching the bare sentiment label alone (64–70/100)."
+    ]
+  },
+  "sources": [
+    "CausalityIndex structural causal graph (1,038 nodes, 3,084 typed links)",
+    "CausalityIndex structural backtest report (71 historical shocks)"
+  ],
+  "visual_url": "https://api.causalityindex.com/views/cards/causal/choke-point"
+}
+```
+
+## Discovery Endpoint
+
+Call `GET https://api.causalityindex.com/v1/catalog?query=nvidia` (or MCP tool `list_catalog`) to discover valid `series_id`, `law_id`, `entity_id`, and `chain_node` identifiers before querying.

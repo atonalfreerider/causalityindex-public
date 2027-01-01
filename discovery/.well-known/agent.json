@@ -1,0 +1,132 @@
+{
+  "name": "CausalityIndex",
+  "description": "Deterministic empirical causality, 291 executable laws, calibrated base-rate forecasts, supply-chain counterfactuals, and market-signal calibration API for autonomous agents.",
+  "url": "https://api.causalityindex.com",
+  "version": "1.2.0",
+  "protocolVersion": "0.2.0",
+  "documentationUrl": "https://api.causalityindex.com/llms-full.txt",
+  "provider": {
+    "organization": "CausalityIndex",
+    "url": "https://github.com/atonalfreerider/causalityindex-public"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false,
+    "mcpStreamableHttp": "https://api.causalityindex.com/mcp",
+    "openapi": "https://api.causalityindex.com/.well-known/openapi.json",
+    "llmsTxt": "https://api.causalityindex.com/llms.txt",
+    "marketCalibration": true
+  },
+  "authentication": {
+    "schemes": [
+      "none",
+      "apiKey",
+      "bearer",
+      "x402"
+    ],
+    "apiKeyHeader": "X-API-Key",
+    "x402Supported": true
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/html"
+  ],
+  "verification": {
+    "trackRecordUrl": "https://api.causalityindex.com/v1/track-record",
+    "benchmarkUrl": "https://api.causalityindex.com/v1/benchmark/leaderboard",
+    "register202612Sha256": "465736baf04d0bd91fa9095662a15322d2882c6a5ba05aaa15e07974b22ae84b",
+    "allLocksVerified": true
+  },
+  "skills": [
+    {
+      "id": "forecast_series",
+      "name": "Calibrated Series Forecast",
+      "description": "Return calibrated p10/p50/p90 intervals, empirical 80% coverage, naive baseline comparison, and SHA-256 provenance across 600+ series and locked questions.",
+      "tags": ["forecasting", "calibration", "base-rates", "quant"],
+      "examples": [
+        "Forecast metr-50-nov to June 2027",
+        "Get 10-year forecast for state.USA"
+      ]
+    },
+    {
+      "id": "evaluate_law",
+      "name": "Executable Empirical Law Evaluator",
+      "description": "Execute any of 291 empirical equations across 18 eras with epistemic grade (law|rule|model|conjecture|fell) and measured check miss.",
+      "tags": ["physics", "economics", "biology", "equations", "falsification"],
+      "examples": [
+        "Evaluate kepler-newton for Earth orbit",
+        "Inspect refuted hypothesis holofractal"
+      ]
+    },
+    {
+      "id": "entity_outlook",
+      "name": "Firm, State & Leader Outlook",
+      "description": "Retrieve pre-registered survival and growth forecasts for 44 firms, 29 states, and 83 state leaders and executives.",
+      "tags": ["entities", "firms", "geopolitics", "survival"],
+      "examples": [
+        "Get locked revenue and leadership outlook for NVIDIA",
+        "Get China 2031 outlook"
+      ]
+    },
+    {
+      "id": "causal_dependencies",
+      "name": "Typed Causal Support Graph",
+      "description": "Traverse 1,038 nodes and 3,084 typed structural support links with 'Without it' collapse counts and explicit 53/100 shock-direction caveat.",
+      "tags": ["causality", "dependency-graph", "mechanisms"],
+      "examples": [
+        "Show what collapses without entropy",
+        "Trace downstream links from choke-point"
+      ]
+    },
+    {
+      "id": "supply_halt_impact",
+      "name": "Supply-Chain Halt Counterfactual",
+      "description": "Simulate 36-month shortage and substitution propagation across 152 supply-chain nodes (plus optional private overlays) with 18/21 directional backtest and 4.7-pt magnitude caveat.",
+      "tags": ["supply-chain", "counterfactual", "risk", "geopolitics"],
+      "examples": [
+        "Simulate a Taiwan / TSMC supply halt",
+        "Test a custom supplier dependency overlay"
+      ]
+    },
+    {
+      "id": "upcoming_catalysts",
+      "name": "Fixed H1 2027 Catalyst Calendar",
+      "description": "Query 78 pre-registered regulatory, earnings, and election catalyst dates with primary sources and linked forecast probabilities.",
+      "tags": ["calendar", "catalysts", "regulation", "events"],
+      "examples": [
+        "List AI regulatory catalysts in Q1 2027"
+      ]
+    },
+    {
+      "id": "debias_market",
+      "name": "Prediction-Market Signal Calibration",
+      "description": "Evaluate prediction-market probabilities against structural base rates and cross-venue divergences with explicit heuristic calibration tags and OOS Brier tracking.",
+      "tags": ["prediction-markets", "calibration", "forecasting", "signals"],
+      "examples": [
+        "Calibrate a 2028 US political contract against long-horizon base rates"
+      ]
+    },
+    {
+      "id": "discount_ceo_claim",
+      "name": "Executive Timeline Calibration",
+      "description": "Calibrate public executive and sector delivery timelines using empirical historical keep-rates and median lag distributions.",
+      "tags": ["executives", "timelines", "base-rates", "calibration"],
+      "examples": [
+        "Calibrate a 12-month product launch timeline by sector base rate"
+      ]
+    },
+    {
+      "id": "code_mutation_risk_gate",
+      "name": "Pre-Execution Risk Gate",
+      "description": "Evaluate counterfactual risk bands for a proposed code change with a signed audit receipt (tagged heuristic_approx until incident-log calibrated).",
+      "tags": ["ai-safety", "ci-gate", "coding-agents", "audit"],
+      "examples": [
+        "Gate a critical infrastructure change prior to deployment"
+      ]
+    }
+  ]
+}
