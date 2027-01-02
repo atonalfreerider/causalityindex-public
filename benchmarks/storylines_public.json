@@ -1,0 +1,1957 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2027-01-02T00:25:41.877352+00:00",
+  "predictions_commitment_sha256": "28341dd14a560a73f82db75c3f6e81e533cc2dcc32f0621031236ed2566820e6",
+  "counts": {
+    "total_storylines": 36,
+    "y2_original_cases": 11,
+    "expanded_alpha_cases": 25,
+    "candidate_missing_laws": 14,
+    "falsifiable_predictions_2027_2029": 40,
+    "empirical_ideas_audited": 165,
+    "empirical_ideas_by_grade": {
+      "fair": 91,
+      "weak": 42,
+      "fell": 7,
+      "strong": 25
+    }
+  },
+  "storylines": [
+    {
+      "id": "case-01-elite-university-sorting",
+      "title": "Elite University & Advanced Degree Categorization Premium",
+      "origin": "y2_original",
+      "domain": "labor_credentials",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Families pay hundreds of thousands of dollars for university and advanced degrees to acquire scarce intellectual skills and meritocratic expertise.",
+      "true_desire_fear": {
+        "desire": "Wealthy parents buy a high-status class-sorting credential that places their offspring above the general population (and, for regulated MD/JD degrees, secures a statutory barrier to entry).",
+        "fear": "Fear of downward class mobility, social exclusion, and losing protected professional status—now accelerating as AI legal and analytical systems thin white-collar credential moats."
+      },
+      "cancellation_type": "positional_arms_race",
+      "net_lift_score": -0.15,
+      "governing_laws": [
+        "signalling",
+        "pay-the-checker",
+        "ladder-of-income",
+        "few-sellers",
+        "entry-cuts-toll"
+      ],
+      "candidate_missing_laws": [
+        "credential-inflation-arms-race"
+      ],
+      "empirical_evidence": [
+        "Chetty, Deming & Friedman (2023, NBER w31492): Top-1% children are 2.2x more likely to attend Ivy-Plus colleges at identical SAT scores.",
+        "Eloundou et al. (2024, Science): ~80% of legal and white-collar knowledge tasks show direct LLM exposure, compressing non-statutory degree rents."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-01a",
+          "claim": "US non-statutory graduate degree tuition-to-starting-wage premium for median master's programs compresses further while Ivy-Plus legacy/top-1% enrollment concentration remains >= 1.8x SAT-matched baseline through 2028.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.78,
+          "settlement_source": "NCES / Georgetown CEW / Chetty-Opportunity-Insights updates"
+        },
+        {
+          "id": "sp-01b",
+          "claim": "Entry-level legal/analytical associate billable-hour hiring at AmLaw 100 firms stays flat or declines >= 10% YoY as AI compresses non-statutory credential moats while bar-licensed partner equity widens.",
+          "horizon": "2028-06-30",
+          "prior_prob": 0.72,
+          "settlement_source": "NALP / Thomson Reuters Legal Executive Institute annual report"
+        }
+      ],
+      "review_status": "y2_verified_awaiting_hitl"
+    },
+    {
+      "id": "case-02-high-col-metro-mate-market",
+      "title": "Young Graduates Paying Unsustainable High-COL Metro Rents",
+      "origin": "y2_original",
+      "domain": "consumer_demographics",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "New graduates move to hyper-expensive metropolitan cores strictly for higher wages, career growth, and cultural vibrancy.",
+      "true_desire_fear": {
+        "desire": "Proximity to dense, high-status social circles and attractive romantic partners (sexual selection and belonging), subsidized by family transfers or debt even when living costs exceed income.",
+        "fear": "Fear of missing out (FOMO), regret of missing out (ROMO), and romantic/social irrelevance—systematically exploited by landlords, luxury bars/restaurants, beauty brands, and social-media feeds."
+      },
+      "cancellation_type": "status_rent_extraction",
+      "net_lift_score": -0.1,
+      "governing_laws": [
+        "matching-market",
+        "mate-reach",
+        "bateman",
+        "few-sellers",
+        "price-scatter",
+        "present-bias",
+        "gossip-ostracism"
+      ],
+      "candidate_missing_laws": [
+        "synthetic-scarcity-status-tax"
+      ],
+      "empirical_evidence": [
+        "Gautier, Svarer & Teulings (2010, Journal of Urban Economics): Singles pay a 2-3% urban housing rent premium for denser marriage markets and migrate out after pairing."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-02a",
+          "claim": "Single 22-34 renters in Manhattan, San Francisco, and London continue paying a >= 25% housing-cost-to-income share premium over paired peers who migrate to suburbs after cohabitation/marriage through 2028.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.84,
+          "settlement_source": "US Census ACS PUMS / ONS rent-to-income microdata"
+        }
+      ],
+      "review_status": "y2_verified_awaiting_hitl"
+    },
+    {
+      "id": "case-03-fantasy-self-improvement",
+      "title": "Podcasts, Books & Self-Improvement Fantasy Industry",
+      "origin": "y2_original",
+      "domain": "self_help_psychology",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Self-improvement podcasts, books, courses, and memberships sell repeatable, demonstrable transformation in health, wealth, and competence.",
+      "true_desire_fear": {
+        "desire": "Immediate identity relief and vicarious feeling of progress—buying the IDEA of becoming a better person without enduring the sustained pain of practice.",
+        "fear": "Fear of stagnation, irrelevance, and falling behind peers. Firms require only a small visible improving cohort (5-20%) to keep the promise credible while 80%+ remain repeat buyers of the dream."
+      },
+      "cancellation_type": "benefit_negative_cancellation",
+      "net_lift_score": 0.02,
+      "governing_laws": [
+        "price-scatter",
+        "goodhart",
+        "reward-learning",
+        "present-bias",
+        "tail-overweight"
+      ],
+      "candidate_missing_laws": [
+        "moral-licensing-cancellation",
+        "hedonic-adaptation"
+      ],
+      "empirical_evidence": [
+        "DellaVigna & Malmendier (2006, AER): Monthly gym subscribers pay ~70% more per visit than pay-per-use because they buy future-self aspiration rather than realized attendance."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-03a",
+          "claim": "Consumer self-improvement apps, courses, and coaching subscriptions sustain >= 65% 12-month churn/non-completion while aggregate category spend grows faster than real CPI through 2028 because repeat buyers purchase identity relief rather than sustained behavior change.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.83,
+          "settlement_source": "RevenueCat State of Subscription Apps / BEA PCE personal-development benchmarks"
+        },
+        {
+          "id": "sp-03b",
+          "claim": "In pre-registered RCTs of commercial self-help/mindset courses published 2027-2028, median 6-month objective behavioral lift (income, fitness, output) remains d <= 0.12 despite high post-purchase satisfaction spikes.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.79,
+          "settlement_source": "Peer-reviewed RCT meta-analyses (OSF / AER / Psych Science)"
+        }
+      ],
+      "review_status": "y2_verified_awaiting_hitl"
+    },
+    {
+      "id": "case-04-ad-asymmetry-to-agentic-shift",
+      "title": "Ad-Funded 'Social Connection' Platforms -> Agentic AI Regime Shift",
+      "origin": "y2_original",
+      "domain": "ai_enterprise",
+      "levels": [
+        "firm",
+        "swarm"
+      ],
+      "apparent_story": "Free internet and social platforms exist to connect friends, democratize information, and empower communities.",
+      "true_desire_fear": {
+        "desire": "Competitive survival compels firms to harvest user behavioural telemetry and sell information asymmetries to advertisers exploiting user desires and insecurities—the dominant 15-year internet profit engine.",
+        "fear": "Fear of being replaced by rival platforms or bypassed by a new intermediation layer: agentic AI systems now begin intercepting user intent programmatically, collapsing ad-driven price scatter and relocating internet revenue to agentic execution."
+      },
+      "cancellation_type": "intermediation_regime_shift",
+      "net_lift_score": 0.35,
+      "governing_laws": [
+        "two-sided-price",
+        "hidden-knowledge",
+        "critical-middleman",
+        "price-scatter",
+        "entry-cuts-toll"
+      ],
+      "candidate_missing_laws": [
+        "reflexive-crowding-decay"
+      ],
+      "empirical_evidence": [
+        "Acemoglu, Makhdoumi, Malekian & Ozdaglar (2022, AER): Formal economics of data externalities and behavioural targeting rents.",
+        "Brynjolfsson, Li & Raymond (2025, QJE): AI intermediation shifting value capture from attention tolls to execution."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-04a",
+          "claim": "At least two top-5 US consumer e-commerce or travel platforms launch paid API/agent-commerce revenue-share protocols by end of 2027 as autonomous agents bypass display/search ad auctions.",
+          "horizon": "2027-12-31",
+          "prior_prob": 0.76,
+          "settlement_source": "SEC 10-K / public platform developer releases"
+        }
+      ],
+      "review_status": "y2_verified_awaiting_hitl"
+    },
+    {
+      "id": "case-05-luxury-peer-status-signalling",
+      "title": "Luxury Watches, Designer Handbags & Private Members' Clubs",
+      "origin": "y2_original",
+      "domain": "consumer_status",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Craftsmanship, heirloom quality, heritage, and curated high-value business networking.",
+      "true_desire_fear": {
+        "desire": "High-status wealth signaling serving a downstream reproductive function: men signal resources to male peers for self-importance and rank (rarely generating actual business collaboration); women invest capital proportional to their desired elite lifestyle tier and group belonging, even though outsiders cannot distinguish real pieces from replicas.",
+        "fear": "Fear of appearing low-status or excluded from elite social and mate-selection circles."
+      },
+      "cancellation_type": "positional_arms_race",
+      "net_lift_score": 0.0,
+      "governing_laws": [
+        "signalling",
+        "costly-signal",
+        "rank-two-ways",
+        "bateman",
+        "male-reproductive-skew"
+      ],
+      "candidate_missing_laws": [
+        "synthetic-scarcity-status-tax"
+      ],
+      "empirical_evidence": [
+        "Charles, Hurst & Roussanov (2009, QJE): Visible luxury spending tracks reference-group status and inequality rather than intrinsic utility."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-05a",
+          "claim": "Ultra-tier quota-gated luxury houses (Hermes, Rolex, Patek) outperform aspirational logo-accessible luxury conglomerates in gross margin resilience through 2028 even as super-clone replicas become visually indistinguishable.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.8,
+          "settlement_source": "Annual IFRS/GAAP filings (Hermes vs Kering/LVMH Fashion)"
+        }
+      ],
+      "review_status": "y2_verified_awaiting_hitl"
+    },
+    {
+      "id": "case-06-longevity-youth-fear-homeostasis",
+      "title": "Corporate Wellness, Biohacking & Longevity Clinics",
+      "origin": "y2_original",
+      "domain": "self_help_psychology",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Evidence-based preventative medicine and scientific lifespan extension.",
+      "true_desire_fear": {
+        "desire": "Extending one's reproductive attractiveness span and buying the idea of eternal youth on a small kernel of health truth.",
+        "fear": "Primary fear of aging out of reproductive attractiveness, backed by underlying fear of death. Emotional reassurance from participating is offset by neuroticism over maintaining regimens—producing mental-wellness homeostasis with near-zero net daily lift."
+      },
+      "cancellation_type": "benefit_negative_cancellation",
+      "net_lift_score": 0.0,
+      "governing_laws": [
+        "homeostasis",
+        "price-scatter"
+      ],
+      "candidate_missing_laws": [
+        "hedonic-adaptation",
+        "moral-licensing-cancellation"
+      ],
+      "empirical_evidence": [
+        "Brickman, Coates & Janoff-Bulman (1978, JPSP): Hedonic adaptation returns daily subjective wellbeing toward baseline.",
+        "Clinical reviews of direct-to-consumer longevity/peptide supplements show disputed efficacy outside core sleep/exercise/proven diagnostics."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-06a",
+          "claim": "Direct-to-consumer longevity clinic and unapproved peptide/supplement spend grows >= 15% annually through 2028 while controlled trials show zero net daily subjective wellbeing gain once regimen-tracking anxiety offsets placebo reassurance.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.78,
+          "settlement_source": "Grand View / McKinsey Wellness Survey + JAMA/Lancet longevity trials"
+        }
+      ],
+      "review_status": "y2_verified_awaiting_hitl"
+    },
+    {
+      "id": "case-07-consulting-diligence-shield",
+      "title": "Enterprise Management Consulting & 'Big 4' Diligence Theater",
+      "origin": "y2_original",
+      "domain": "ai_enterprise",
+      "levels": [
+        "firm"
+      ],
+      "apparent_story": "Hiring objective external experts to discover superior strategy and solve hard corporate problems.",
+      "true_desire_fear": {
+        "desire": "Executives purchase board-facing legitimacy and diligence cover for decisions they have already made (90-95% of the time), while consultants flatter clients and produce massive unread data dumps.",
+        "fear": "Executive fear of board blame, personal career risk, or losing internal control if a pre-chosen decision later goes wrong."
+      },
+      "cancellation_type": "liability_shield_rent",
+      "net_lift_score": -0.08,
+      "governing_laws": [
+        "agent-owner",
+        "pay-the-checker",
+        "reputation",
+        "story-shield"
+      ],
+      "candidate_missing_laws": [
+        "bureaucratic-liability-aversion",
+        "performative-compliance-theater"
+      ],
+      "empirical_evidence": [
+        "Sturdy (1997, JMS) & McKenna (2006, Cambridge UP): Management consulting largely supplies executive legitimation, reassurance, and blame diffusion rather than novel strategy."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-07a",
+          "claim": "Big-4 / MBB junior research headcount falls >= 15% by 2028 via AI automation while partner-level board sign-off fees remain resilient because boards purchase blame-diffusion rather than raw research hours.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.77,
+          "settlement_source": "Big-4 / MBB annual workforce & revenue disclosures"
+        }
+      ],
+      "review_status": "y2_verified_awaiting_hitl"
+    },
+    {
+      "id": "case-08-wealth-fantasy-betting-crypto",
+      "title": "Free Retail Investing Apps, Sports Betting & Non-Sovereign Crypto",
+      "origin": "y2_original",
+      "domain": "prediction_markets_finance",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Democratizing finance, entertainment, and decentralized price discovery.",
+      "true_desire_fear": {
+        "desire": "Buying a placid fantasy of overnight wealth—paying a small stake for a long-shot dream rather than enduring the psychological pain of sustained, difficult long-term work.",
+        "fear": "Fear of confronting how hard it is to earn lasting wealth. Public gambling filings show ~2/3 of users lose money while platforms spotlight big winners; non-sovereign crypto (lacking plurality/majority currency usage) reduces to greater-fool inflow math driving boom-and-bust rug-pull cycles."
+      },
+      "cancellation_type": "tail_fantasy_extraction",
+      "net_lift_score": -0.42,
+      "governing_laws": [
+        "bet-a-fraction",
+        "goodhart",
+        "follower-growth",
+        "present-bias",
+        "tail-overweight"
+      ],
+      "candidate_missing_laws": [
+        "survivorship-visibility-skew",
+        "social-proof-cascade-reversal"
+      ],
+      "empirical_evidence": [
+        "Public sportsbook filings & Baker et al. (2024): Majority (~2/3+) of sports bettors lose money net.",
+        "Auer et al. (2023, BIS Working Paper 1049): Across 95 countries, most retail crypto investors entered near peaks and lost money as inflows reversed."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-08a",
+          "claim": "Regulated US online sportsbook net hold remains >= 7.5% and >= 65% of retail active accounts finish calendar year 2027 net negative despite record promotional bonus offers.",
+          "horizon": "2028-03-31",
+          "prior_prob": 0.88,
+          "settlement_source": "State gaming commission annual hold disclosures / DraftKings & Flutter 10-K"
+        }
+      ],
+      "review_status": "y2_verified_awaiting_hitl"
+    },
+    {
+      "id": "case-09-nimby-zoning-asset-shield",
+      "title": "Strict Urban Zoning, Historic Preservation & NIMBYism",
+      "origin": "y2_original",
+      "domain": "geopolitics_macro",
+      "levels": [
+        "state",
+        "person"
+      ],
+      "apparent_story": "Protecting neighborhood character, historic heritage, local democracy, and the environment.",
+      "true_desire_fear": {
+        "desire": "Incumbent asset owners erect the highest possible barrier to entry to protect accumulated property values and exclude poorer entrants—accelerating the Gini wealth gap.",
+        "fear": "Fear of asset depreciation, neighborhood change, and confronting personal hypocrisy—driving homeowners to unconsciously deploy moral story shields (preservation, nostalgia, environmentalism)."
+      },
+      "cancellation_type": "incumbent_rent_barrier",
+      "net_lift_score": -0.25,
+      "governing_laws": [
+        "few-sellers",
+        "choke-point",
+        "wealth-tail",
+        "story-shield"
+      ],
+      "candidate_missing_laws": [
+        "regulatory-capture-moat"
+      ],
+      "empirical_evidence": [
+        "Hsieh & Moretti (2019, AEJ: Macro): Tight housing constraints in high-productivity metros cut US aggregate GDP growth by an estimated 36% (1964-2009) while inflating incumbent home equity."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-09a",
+          "claim": "High-productivity coastal US metros (SF, NYC, Boston) continue issuing < 50% of per-capita housing permits issued by Sunbelt metros (Austin, Raleigh, Phoenix) through 2028 despite statewide upzoning rhetoric.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.82,
+          "settlement_source": "US Census Building Permits Survey"
+        }
+      ],
+      "review_status": "y2_verified_awaiting_hitl"
+    },
+    {
+      "id": "case-10-altruism-witness-and-strategic-aid",
+      "title": "Foreign Aid, Climate Summits & Witnessed Rescue vs. Unseen Giving",
+      "origin": "y2_original",
+      "domain": "geopolitics_macro",
+      "levels": [
+        "person",
+        "state"
+      ],
+      "apparent_story": "Pure humanitarian altruism, selfless global charity, and disinterested poverty alleviation.",
+      "true_desire_fear": {
+        "desire": "Kinship, tribe, and planetary self-preservation math—no biological act is purely altruistic; climate action activates direct self/kin survival circuits, and states route foreign aid to reinforce strategic alliances.",
+        "fear": "Witness-enforced reputational penalty: walking past a drowning child in front of observers carries severe social punishment (motivating ruining one's shoes), whereas nobody witnesses skipping a $1 mosquito-net donation abroad—removing the fear mechanism hidden behind altruistic story shields."
+      },
+      "cancellation_type": "moral_story_shield",
+      "net_lift_score": -0.05,
+      "governing_laws": [
+        "hamilton",
+        "reputation",
+        "moral-equilibrium",
+        "reciprocity",
+        "group-against-group",
+        "gossip-ostracism",
+        "story-shield"
+      ],
+      "candidate_missing_laws": [
+        "moral-licensing-cancellation"
+      ],
+      "empirical_evidence": [
+        "Dana, Weber & Kuang (2007, Economic Theory) & Hoffman et al. (1996, AER): Observability and removing moral wiggle room roughly double charitable compliance.",
+        "Alesina & Dollar (2000, JEG): Strategic alliances and UN voting predict bilateral foreign aid far more strongly than recipient poverty."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-10a",
+          "claim": "Bilateral G7 foreign-aid allocations in 2027-2028 remain more strongly correlated with critical-mineral/defense alignment and UN voting than with recipient extreme-poverty rates.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.85,
+          "settlement_source": "OECD DAC Creditor Reporting System + UNGA roll-call data"
+        }
+      ],
+      "review_status": "y2_verified_awaiting_hitl"
+    },
+    {
+      "id": "case-11-storytelling-hormones-and-biases",
+      "title": "Storytelling, Neurochemical Hormones & Tribal Bias Rehearsal",
+      "origin": "y2_original",
+      "domain": "media_attention",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Films, reality television, sports, myths and romance novels are purely harmless entertainment, art, or escapism.",
+      "true_desire_fear": {
+        "desire": "Dopamine pattern-learning and endorphin bonding reward brains for rehearsing ancestral survival and mating scenarios without dying: men pattern bear-encounter/combat/sports survival; women pattern capturing unattainable high-status mates, detecting resource-diversion infidelity, and navigating reality-TV gossip hierarchies.",
+        "fear": "Mortal survival fear of predators, physical danger, mate-resource loss, and Dunbar-150 village ostracism—exploited by media and social platforms that deliberately spike cortisol, adrenaline, oxytocin in-group outrage and confirmation loops."
+      },
+      "cancellation_type": "limbic_engagement_loop",
+      "net_lift_score": -0.18,
+      "governing_laws": [
+        "story-simulation",
+        "hormone-state-switch",
+        "gossip-ostracism",
+        "availability-bias",
+        "in-group-bias",
+        "confirmation-filter",
+        "male-reproductive-skew"
+      ],
+      "candidate_missing_laws": [
+        "attention-fragmentation-fatigue"
+      ],
+      "empirical_evidence": [
+        "Dunbar et al. (2016, RSOS): Emotional tragedy film lifted endorphin pain tolerance +13.1% vs -4.6% for neutral documentary.",
+        "Brady et al. (2017, PNAS): Moral-outrage words raise social-media sharing ~20% per word across 563,312 posts.",
+        "Buss et al. (1992, Psych. Sci.): Documented sex-linked vigilance to resource-diversion and sexual infidelity."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-11a",
+          "claim": "Short-form social feeds optimized for watch-time continue delivering >= 2x higher engagement per impression on moral-outrage/threat clips than on calm analytical explainers through 2028.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.86,
+          "settlement_source": "Platform transparency datasets & academic computational social science audits"
+        }
+      ],
+      "review_status": "y2_verified_awaiting_hitl"
+    },
+    {
+      "id": "case-12-productivity-tool-procrastination-loop",
+      "title": "Productivity Apps, Second-Brain Systems & Planning Procrastination Cancellation",
+      "origin": "expanded_alpha",
+      "domain": "self_help_psychology",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Buying Notion templates, second-brain PKM courses, habit trackers, and daily planner systems multiplies real-world output and calms life chaos.",
+      "true_desire_fear": {
+        "desire": "Immediate dopamine hit of clean structure and feeling productive by organizing work without paying the aversive cognitive cost of actually executing hard creative or sales tasks.",
+        "fear": "Fear of failure, ambiguity, and confronting whether real output is good enough—so maintenance of the productivity system cancels out the time saved, leaving net output near zero while fueling recurring template/SaaS spend."
+      },
+      "cancellation_type": "benefit_negative_cancellation",
+      "net_lift_score": 0.01,
+      "governing_laws": [
+        "present-bias",
+        "goodhart",
+        "reward-learning",
+        "homeostasis",
+        "story-shield"
+      ],
+      "candidate_missing_laws": [
+        "moral-licensing-cancellation",
+        "hedonic-adaptation"
+      ],
+      "empirical_evidence": [
+        "Gollwitzer et al. (2009, Psychological Science): Premature identity-signaling of goals creates a 'social reality' satisfaction spike that reduces actual persistence on hard tasks.",
+        "Steel (2007, Psychological Bulletin): Meta-analysis of 691 correlations confirms task aversiveness and temporal discounting drive structured procrastination loops."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-12a",
+          "claim": "Top consumer PKM/habit-tracker apps maintain >= 60% 90-day abandonment rates even as AI auto-planning tiers expand ARPU through 2028.",
+          "horizon": "2028-06-30",
+          "prior_prob": 0.81,
+          "settlement_source": "Sensor Tower / RevenueCat productivity retention cohorts"
+        },
+        {
+          "id": "sp-12b",
+          "claim": "Knowledge workers adopting complex custom PKM tools without external accountability deadlines show <= 3% net measurable output gain over plain-text baselines in controlled workplace trials.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.76,
+          "settlement_source": "Field productivity experiments (NBER / Management Science)"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-13-green-esg-moral-licensing",
+      "title": "Corporate ESG Pledges, Voluntary Carbon Offsets & Consumer Moral Licensing",
+      "origin": "expanded_alpha",
+      "domain": "self_help_psychology",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Voluntary carbon offsets, green product badges, and corporate ESG scores steadily reduce real global emissions.",
+      "true_desire_fear": {
+        "desire": "Purchasing moral absolution and high-status ethical identity at low cost—which psychologically licenses HIGHER consumption or unchanged core operations (rebound + moral licensing cancellation).",
+        "fear": "Fear of reputational shaming by peers, regulators, and institutional allocators, driving firms to buy cheap paper offsets rather than restructure physical energy assets."
+      },
+      "cancellation_type": "benefit_negative_cancellation",
+      "net_lift_score": -0.05,
+      "governing_laws": [
+        "story-shield",
+        "reputation",
+        "pay-the-checker",
+        "goodhart",
+        "rebound"
+      ],
+      "candidate_missing_laws": [
+        "moral-licensing-cancellation",
+        "performative-compliance-theater"
+      ],
+      "empirical_evidence": [
+        "Probst et al. (2024, Nature Communications): Meta-analysis of 2,346 carbon offset projects found < 16% of issued credits represented real additional emissions reductions.",
+        "Tiefenbeck et al. (2013, Energy Policy): Households reducing water usage via green feedback increased electricity consumption +5.6% via moral licensing."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-13a",
+          "claim": "Independent audits of voluntary carbon registry credits continue finding >= 60% non-additional or over-credited claims across forestry/avoidance categories through 2028.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.8,
+          "settlement_source": "BeZero / Sylvera / peer-reviewed carbon-market audits"
+        },
+        {
+          "id": "sp-13b",
+          "claim": "Hyperscaler Scope 1+2 physical power emissions rise YoY in 2027 despite 100%-renewable REC/offset marketing claims due to AI datacenter grid physics.",
+          "horizon": "2028-06-30",
+          "prior_prob": 0.85,
+          "settlement_source": "Alphabet, Microsoft, Meta, Amazon 2027 sustainability reports"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-14-diet-and-fitness-yo-yo-homeostasis",
+      "title": "Fad Diets, Boutique Fitness & Wearable Bio-Tracking Anxiety Cancellation",
+      "origin": "expanded_alpha",
+      "domain": "self_help_psychology",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Continuous sleep/HRV wearables, boutique fitness studios, and diet protocols deliver permanent body recomposition and serene health.",
+      "true_desire_fear": {
+        "desire": "Enhancing mate-market physical attractiveness and social-tier discipline signaling via visible fitness tribes and quantified-self scores.",
+        "fear": "Fear of bodily decline and social judgment; hyper-monitoring HRV/sleep/calorie scores creates orthosomnia and cortisol stress that cancels out psychological benefits while metabolic set-point drives 80% 3-year diet regain."
+      },
+      "cancellation_type": "benefit_negative_cancellation",
+      "net_lift_score": 0.03,
+      "governing_laws": [
+        "homeostasis",
+        "present-bias",
+        "signalling",
+        "reward-learning",
+        "hormone-state-switch"
+      ],
+      "candidate_missing_laws": [
+        "hedonic-adaptation",
+        "moral-licensing-cancellation"
+      ],
+      "empirical_evidence": [
+        "Mann et al. (2007, American Psychologist) & Hall & Kahan (2018): >80% of behavioral-only dieters regain lost weight within 2-5 years via biological homeostatic compensation.",
+        "Baron et al. (2017, JCSM): Documented 'orthosomnia' where consumer sleep-tracker obsession worsens sleep anxiety and perceived rest."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-14a",
+          "claim": "Non-pharmacological commercial diet/coaching apps keep losing paid subscriber share to GLP-1 telehealth/pharma providers through 2028 as consumers abandon willpower stories.",
+          "horizon": "2028-06-30",
+          "prior_prob": 0.84,
+          "settlement_source": "WW/Noom vs Eli Lilly/Novo Nordisk/Hims revenue disclosures"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-15-ai-wrapper-productivity-theater",
+      "title": "Enterprise Seat-Based AI Copilot Rollouts Without Workflow Redesign",
+      "origin": "expanded_alpha",
+      "domain": "ai_enterprise",
+      "levels": [
+        "firm",
+        "person"
+      ],
+      "apparent_story": "Buying generic AI copilot seats for every employee immediately produces 30-50% enterprise-wide productivity and margin gains.",
+      "true_desire_fear": {
+        "desire": "CEOs and CIOs want visible 'AI-native' credibility on earnings calls and board decks without absorbing the political pain of reorganizing headcount and legacy ERP workflows.",
+        "fear": "Fear of looking obsolete to Wall Street or breaking mission-critical processes; dropping copilots onto unchanged org charts saves ~2 hrs/wk on email while generating AI-slop review overhead that cancels net throughput."
+      },
+      "cancellation_type": "benefit_negative_cancellation",
+      "net_lift_score": 0.05,
+      "governing_laws": [
+        "story-shield",
+        "goodhart",
+        "status-quo-inertia",
+        "task-automation",
+        "firm-boundary"
+      ],
+      "candidate_missing_laws": [
+        "performative-compliance-theater",
+        "bureaucratic-liability-aversion"
+      ],
+      "empirical_evidence": [
+        "Dillon, Jaffe, Immorlica & Stanton (2025, NBER w33795): 7,137 workers in 66 firms randomized to AI copilot saved ~2 hrs/wk on email with zero statistically significant change in total work output.",
+        "Kim, Kim & Koning (2026, SSRN 6513481): Only firms that explicitly redesigned workflows around AI saw 1.9x revenue lift."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-15a",
+          "claim": "Enterprise renewal surveys in 2027 report >= 30% of Fortune 500 buyers trimming or repricing generic per-seat AI copilot licenses in favor of outcome/workflow-specific agent budgets.",
+          "horizon": "2027-12-31",
+          "prior_prob": 0.77,
+          "settlement_source": "Gartner / Morgan Stanley CIO Survey / public SaaS NDR filings"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-16-partisan-prediction-market-wish-betting",
+      "title": "Partisan Wish-Betting & Tribal Skew in Political Prediction Markets",
+      "origin": "expanded_alpha",
+      "domain": "prediction_markets_finance",
+      "levels": [
+        "person",
+        "state"
+      ],
+      "apparent_story": "Real-money prediction markets eliminate political bias because traders lose money whenever they let ideology override objective base rates.",
+      "true_desire_fear": {
+        "desire": "Partisan retail traders buy identity affirmation ('putting money behind my side') and consume vivid social-media echo-chamber narratives, turning political contracts into tribal loyalty wagers.",
+        "fear": "Fear of cognitive dissonance and tribal disloyalty causes bettors to ignore cross-venue institutional polls and structural base rates—creating systematic mispricings (e.g., 2026 Brazil presidential market pricing Bolsonaro 87% / Lula 12.5% 14 days before Lula won)."
+      },
+      "cancellation_type": "tribal_price_distortion",
+      "net_lift_score": -0.32,
+      "governing_laws": [
+        "in-group-bias",
+        "confirmation-filter",
+        "availability-bias",
+        "tail-overweight",
+        "crowd-forecast"
+      ],
+      "candidate_missing_laws": [
+        "identity-protective-cognition",
+        "reflexive-crowding-decay"
+      ],
+      "empirical_evidence": [
+        "Kahan (2013, Judgment and Decision Making): Numerate partisans use mathematical ability to defend tribal priors rather than converge on truth.",
+        "CausalityIndex 2026 OOS Replay: Politics domain showed -7.11% Brier reduction (-0.00891) when applying cognitive-bias debiasing to raw Polymarket prices."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-16a",
+          "claim": "Across 2027-2028 high-salience national election & policy contracts (>= 14 days before resolution), CausalityIndex cognitive-bias + cross-venue debiasing achieves lower out-of-sample Brier error than raw retail crypto prediction-market prices.",
+          "horizon": "2028-11-30",
+          "prior_prob": 0.78,
+          "settlement_source": "CausalityIndex public SHA-256 locked market replay ledger"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-17-ceo-keynote-story-shield-horizon-stretch",
+      "title": "CEO Keynote Timelines: Directional Truth Wrapped in Motivational Optimism",
+      "origin": "expanded_alpha",
+      "domain": "prediction_markets_finance",
+      "levels": [
+        "firm",
+        "person"
+      ],
+      "apparent_story": "Either take celebrity CEO delivery dates literally as engineering schedules OR dismiss all CEO claims as worthless PR hype.",
+      "true_desire_fear": {
+        "desire": "Operational CEOs with P&L skin-in-the-game possess superior directional visibility into demand and physics, but intentionally compress stated delivery timelines to motivate engineers, recruit top talent, and lower cost of capital.",
+        "fear": "Fear of demoralizing teams, conceding narrative momentum to rivals, or triggering multiple compression if realistic conservative dates are announced."
+      },
+      "cancellation_type": "directional_truth_timeline_stretch",
+      "net_lift_score": 0.28,
+      "governing_laws": [
+        "overconfidence-gap",
+        "signalling",
+        "story-shield",
+        "status-quo-inertia",
+        "reputation"
+      ],
+      "candidate_missing_laws": [
+        "narrative-reflexivity-boom-bust"
+      ],
+      "empirical_evidence": [
+        "why-2 Tools/laws/now/data/promises.json (68 dated claims): Hardware/chip CEOs keep 10/15 (66.7%, +1.0 mo lag), hyperscalers 7/15 (+11.0 mo), AI labs 6/15 (+2.0 mo), Tesla 6/15 (+6.5 mo), Power 2/8 (+2.5 mo)."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-17a",
+          "claim": "Applying empirical sector horizon multipliers (1.12x chips, 1.35x labs, 1.55x scale, 1.75x autonomous) beats unadjusted CEO keynote dates on 2027-2028 product-delivery settlement accuracy by >= 20 percentage points.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.84,
+          "settlement_source": "CausalityIndex speaker claims ledger & dated press releases"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-18-crowded-quant-and-twitter-alpha-decay",
+      "title": "Twitter/X Viral Sentiment & Crowded Public Alpha Inversion",
+      "origin": "expanded_alpha",
+      "domain": "prediction_markets_finance",
+      "levels": [
+        "firm",
+        "swarm"
+      ],
+      "apparent_story": "Scraping Twitter/X trending sentiment and popular public quant signals gives retail and systematic funds sustainable real-time alpha.",
+      "true_desire_fear": {
+        "desire": "Fast, cheap, socially validated signals that feel like insider speed without paying for hard-to-acquire physical/causal data.",
+        "fear": "Fear of missing viral moves; once hundreds of funds and bots trade the same public social sentiment, price impact front-runs the signal and turns late viral sentiment into a negative-EV anti-signal."
+      },
+      "cancellation_type": "reflexive_alpha_inversion",
+      "net_lift_score": -0.35,
+      "governing_laws": [
+        "random-walk-prices",
+        "crowd-forecast",
+        "availability-bias",
+        "margin-fade",
+        "entry-cuts-toll"
+      ],
+      "candidate_missing_laws": [
+        "reflexive-crowding-decay",
+        "social-proof-cascade-reversal"
+      ],
+      "empirical_evidence": [
+        "McLean & Pontiff (2016, Journal of Finance): Out-of-sample stock return predictability of 97 published academic factors drops 58% post-publication due to crowding.",
+        "CausalityIndex Story-Shield v2: Viral social hype unaccompanied by physical/capital confirmation predicts mean-reverting overshoot."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-18a",
+          "claim": "Fading extreme Twitter/X-driven 7-day price spikes on Polymarket when physical/institutional confirmation is absent yields positive out-of-sample Brier alpha in 2027.",
+          "horizon": "2027-12-31",
+          "prior_prob": 0.74,
+          "settlement_source": "CausalityIndex 2027 live market replay benchmark"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-19-regulatory-safety-moat-capture",
+      "title": "Incumbent Safety & Licensing Lobbying as Entry-Barrier Moat",
+      "origin": "expanded_alpha",
+      "domain": "geopolitics_macro",
+      "levels": [
+        "firm",
+        "state"
+      ],
+      "apparent_story": "Leading incumbents in AI, finance, healthcare, and telecom advocate strict licensing, compute thresholds, and compliance mandates purely to protect citizens from harm.",
+      "true_desire_fear": {
+        "desire": "Converting variable competitive threats from nimble open-source or startup challengers into fixed regulatory compliance costs that only giant incumbents can afford to clear.",
+        "fear": "Fear of rapid open-weight or low-cost entry eroding oligopoly gross margins (`entry-cuts-toll`)."
+      },
+      "cancellation_type": "incumbent_rent_barrier",
+      "net_lift_score": -0.22,
+      "governing_laws": [
+        "few-sellers",
+        "entry-cuts-toll",
+        "story-shield",
+        "choke-point",
+        "margin-fade"
+      ],
+      "candidate_missing_laws": [
+        "regulatory-capture-moat"
+      ],
+      "empirical_evidence": [
+        "Stigler (1971, Bell Journal of Economics) & Faccio & McConnell (2025, Journal of Finance): Entry regulation combined with political ties systematically extends incumbent size and survival across 75 countries."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-19a",
+          "claim": "Jurisdictions imposing high fixed pre-deployment AI licensing costs (e.g., EU AI Act full enforcement) exhibit >= 35% lower native AI startup formation per capita than lighter-touch jurisdictions through 2028.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.79,
+          "settlement_source": "Dealroom / Crunchbase / Stanford HAI AI Index"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-20-bureaucratic-liability-aversion-gridlock",
+      "title": "Institutional Permitting, Procurement & FDA Liability-Aversion Gridlock",
+      "origin": "expanded_alpha",
+      "domain": "geopolitics_macro",
+      "levels": [
+        "state",
+        "firm"
+      ],
+      "apparent_story": "Multi-year environmental reviews, layered procurement committees, and conservative approvals carefully balance all societal risks and benefits.",
+      "true_desire_fear": {
+        "desire": "Career survival and risk-free tenure for officials and middle managers whose upside from approving a breakthrough is capped at zero.",
+        "fear": "Severe asymmetric penalty for one visible error of commission (a scandal, lawsuit, or headline failure) vs. zero personal penalty for invisible errors of omission (delayed power grids, slower therapies, missed growth)."
+      },
+      "cancellation_type": "asymmetric_omission_bias",
+      "net_lift_score": -0.3,
+      "governing_laws": [
+        "agent-owner",
+        "loss-aversion",
+        "status-quo-inertia",
+        "weak-link",
+        "choke-point"
+      ],
+      "candidate_missing_laws": [
+        "bureaucratic-liability-aversion"
+      ],
+      "empirical_evidence": [
+        "Brooks & Liscow (2023, AEJ: Applied): US interstate highway construction cost per mile more than tripled in real terms post-1970 largely driven by citizen-veto and procedural litigation layers.",
+        "Lawrence Berkeley National Lab (2025): Median US grid-interconnection wait time exceeded 4-5 years despite urgent electricity demand."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-20a",
+          "claim": "Median US high-voltage transmission and datacenter grid-interconnect queue completion time stays >= 36 months through 2028 despite federal emergency AI infrastructure pledges.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.85,
+          "settlement_source": "LBNL Queued Up annual interconnection report"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-21-credential-inflation-arms-race",
+      "title": "Resume Keyword Inflation, AI Application Flood & Referral Reversion",
+      "origin": "expanded_alpha",
+      "domain": "labor_credentials",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Online job portals, AI resume optimizers, and micro-certifications create a transparent meritocratic labor marketplace.",
+      "true_desire_fear": {
+        "desire": "Job seekers use AI to blast 10x more tailored applications while employers add extra screening hoops and certifications to filter the resulting noise.",
+        "fear": "Fear of being filtered out by ATS bots triggers an escalation spiral where every written credential becomes free to forge—forcing hiring back onto costly, unforgeable signals: trusted personal referrals, public shipped artifacts, and paid work trials."
+      },
+      "cancellation_type": "positional_arms_race",
+      "net_lift_score": -0.2,
+      "governing_laws": [
+        "signalling",
+        "costly-signal",
+        "arms-race",
+        "goodhart",
+        "signal-detection"
+      ],
+      "candidate_missing_laws": [
+        "credential-inflation-arms-race"
+      ],
+      "empirical_evidence": [
+        "Wiles, Munyikwa & Horton (2024, NBER): When algorithmic writing assistance made all job applications uniformly polished, employers' ability to distinguish skill from text collapsed and reliance on verified past work/referrals jumped."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-21a",
+          "claim": "Cold online job-board interview conversion rates fall further in 2027 while employer share of hires via employee referrals, paid trials, and verified portfolios rises >= 5 percentage points.",
+          "horizon": "2028-06-30",
+          "prior_prob": 0.81,
+          "settlement_source": "LinkedIn Workforce / Ashby / Greenhouse annual recruiting benchmarks"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-22-synthetic-scarcity-drop-economy",
+      "title": "Engineered Waitlists, Sneaker Drops & Artificial Scarcity Status Taxes",
+      "origin": "expanded_alpha",
+      "domain": "consumer_status",
+      "levels": [
+        "firm",
+        "person"
+      ],
+      "apparent_story": "Limited-edition drops, invite-only memberships, and waitlist luxury items sell out because manufacturing capacity cannot keep up with organic product quality demand.",
+      "true_desire_fear": {
+        "desire": "Firms intentionally throttle supply below clearing volume to manufacture a verifiable rank signal; buyers pay a 3-10x scarcity tax for instant peer-group legibility.",
+        "fear": "Fear of being ordinary or late to cultural insider status; if the firm actually met full demand, the status premium would immediately collapse."
+      },
+      "cancellation_type": "positional_arms_race",
+      "net_lift_score": -0.12,
+      "governing_laws": [
+        "costly-signal",
+        "signalling",
+        "few-sellers",
+        "rank-two-ways",
+        "price-scatter"
+      ],
+      "candidate_missing_laws": [
+        "synthetic-scarcity-status-tax"
+      ],
+      "empirical_evidence": [
+        "Amaldoss & Jain (2005, Management Science): Formal demonstration that raising price and restricting availability increases snob-segment demand and total firm profit."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-22a",
+          "claim": "Major luxury/collectible brands that expand retail volume aggressively into mass outlets suffer >= 400 bps gross-margin compression within 6 quarters relative to quota-constrained peers.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.77,
+          "settlement_source": "Public consumer/luxury quarterly earnings filings"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-23-attention-fragmentation-dopamine-cancellation",
+      "title": "Short-Form Feeds & News Binging: Micro-Relief Cancelled by Cognitive Drain",
+      "origin": "expanded_alpha",
+      "domain": "media_attention",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Checking short-form video feeds and breaking news between tasks provides a quick mental break and keeps you informed.",
+      "true_desire_fear": {
+        "desire": "Instant low-effort dopamine novelty and parasocial belonging to numb boredom or loneliness.",
+        "fear": "Fear of missing out (FOMO) and social isolation; yet 15-second context switching fragments working memory and elevates social-comparison cortisol, leaving users more anxious and fatigued than before the 'break'—a strict negative-sum psychological cancellation."
+      },
+      "cancellation_type": "benefit_negative_cancellation",
+      "net_lift_score": -0.28,
+      "governing_laws": [
+        "reward-learning",
+        "hormone-state-switch",
+        "present-bias",
+        "homeostasis",
+        "availability-bias"
+      ],
+      "candidate_missing_laws": [
+        "attention-fragmentation-fatigue",
+        "hedonic-adaptation"
+      ],
+      "empirical_evidence": [
+        "Allcott et al. (2020, AER): 4-week Facebook deactivation significantly improved subjective wellbeing and reduced political polarization.",
+        "Ward et al. (2017, JACR): Mere presence of a smartphone on a desk measurably reduces available working-memory capacity."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-23a",
+          "claim": "Paid ad-free, finite-feed, or focus-locked hardware/software tools grow paid consumer revenue >= 20% annually through 2028 among high-income knowledge workers escaping attention fatigue.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.74,
+          "settlement_source": "Substack/Kagi/focus-tool industry subscriber disclosures"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-24-survivorship-founder-myth-bias",
+      "title": "Billionaire Dropout Memoirs, Blitzscaling & Survivorship Visibility Skew",
+      "origin": "expanded_alpha",
+      "domain": "self_help_psychology",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Copying the bold, rule-breaking habits of famous billionaire founders and 'Good to Great' icons is the highest-EV path to extraordinary wealth.",
+      "true_desire_fear": {
+        "desire": "Emotional inspiration and a heroic story that justifies taking thrilling high-variance leaps over unglamorous compounding.",
+        "fear": "Confronting base rates (where the 999 identical risk-takers who failed never get podcasts or book deals), causing founders and investors to systematically confuse extreme-tail luck with causal skill."
+      },
+      "cancellation_type": "tail_fantasy_extraction",
+      "net_lift_score": -0.3,
+      "governing_laws": [
+        "compounding-luck",
+        "tail-overweight",
+        "availability-bias",
+        "overconfidence-gap",
+        "bet-a-fraction"
+      ],
+      "candidate_missing_laws": [
+        "survivorship-visibility-skew"
+      ],
+      "empirical_evidence": [
+        "Azoulay et al. (2020, AER: Insights): Mean age of founders of the top 0.1% fastest-growing US startups is 45, refuting the 20-year-old dropout myth.",
+        "why-2 Tools/laws/wins/data/ideas.json: Both 'Good to Great' and 'Grow at any price (blitzscaling)' carry empirical grade FELL."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-24a",
+          "claim": "Cash-disciplined profitable software/AI firms founded by domain-experienced operators (age 35+) outperform cash-burning blitzscaling cohorts on 3-year survival and median capital-efficiency return through 2028.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.82,
+          "settlement_source": "Carta / PitchBook / Bessemer Cloud & AI benchmark cohorts"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-25-security-and-compliance-check-the-box-theater",
+      "title": "SOC-2 Checklists, AI Ethics Boards & Performative Compliance Theater",
+      "origin": "expanded_alpha",
+      "domain": "ai_enterprise",
+      "levels": [
+        "firm",
+        "swarm"
+      ],
+      "apparent_story": "Annual security-awareness quizzes, SOC-2 paperwork badges, and high-level AI ethics statements meaningfully prevent breaches and autonomous agent incidents.",
+      "true_desire_fear": {
+        "desire": "Purchasing cheap audit certification to unblock enterprise sales and satisfy insurers/boards without slowing feature velocity.",
+        "fear": "Fear of legal negligence claims; because auditors verify documentation rather than adversarial runtime containment, real zero-trust defenses lag until a catastrophic incident forces engineering sandboxing."
+      },
+      "cancellation_type": "liability_shield_rent",
+      "net_lift_score": -0.18,
+      "governing_laws": [
+        "goodhart",
+        "agent-owner",
+        "story-shield",
+        "weak-link",
+        "error-threshold"
+      ],
+      "candidate_missing_laws": [
+        "performative-compliance-theater",
+        "bureaucratic-liability-aversion"
+      ],
+      "empirical_evidence": [
+        "Verizon DBIR (2024-2026): High rates of breaches occur at organizations holding active compliance certifications, driven by uncontained credentials and third-party choke points.",
+        "why-2 swarm:*walled-design-safe: Deterministic sandboxing outperforms prompt-level policy instructions against adaptive attackers."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-25a",
+          "claim": "At least 3 major publicized enterprise AI-agent data-exfiltration or unauthorized-execution incidents occur in 2027 at SOC-2-certified firms relying on prompt guardrails rather than deterministic runtime containment.",
+          "horizon": "2027-12-31",
+          "prior_prob": 0.83,
+          "settlement_source": "Public CVE / SEC 8-K cyber-incident disclosures"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-26-vc-valuation-narrative-reflexivity",
+      "title": "Circular AI CapEx, Mega-Round Valuations & Reflexive Boom-Bust Cycles",
+      "origin": "expanded_alpha",
+      "domain": "prediction_markets_finance",
+      "levels": [
+        "firm"
+      ],
+      "apparent_story": "Multi-billion-dollar private AI and neocloud valuations reflect clean discounted cash-flow certainty on permanently high margins.",
+      "true_desire_fear": {
+        "desire": "Massive headline valuations become self-fulfilling recruiting, press, and credit-access weapons while capital inflows accelerate.",
+        "fear": "Fear of missing the generational platform shift (LP/GP career risk) forces funds to finance debt-backed GPU buildouts with 3-5 year hardware depreciation—creating violent downside reflexivity once utilization or refinancing tightens."
+      },
+      "cancellation_type": "reflexive_boom_bust",
+      "net_lift_score": -0.22,
+      "governing_laws": [
+        "follower-growth",
+        "debt-spiral",
+        "margin-fade",
+        "overconfidence-gap",
+        "learning-curve"
+      ],
+      "candidate_missing_laws": [
+        "narrative-reflexivity-boom-bust",
+        "social-proof-cascade-reversal"
+      ],
+      "empirical_evidence": [
+        "Nanda & Rhodes-Kropf (2013, JFE): VC-backed startups funded in hot capital vintages go bankrupt significantly more often than cold-vintage cohorts.",
+        "Opler & Titman (1994, JF): Deeply leveraged firms lose 26% more sales share during sector downturns than cash-rich peers."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-26a",
+          "claim": "At least two debt-heavy AI neocloud or GPU-leasing operators restructure, merge at a markdown, or draw emergency equity dilution before end of 2028.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.78,
+          "settlement_source": "Bloomberg / SEC filings / corporate restructuring disclosures"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-27-geopolitical-sanctions-bypass-adaptation",
+      "title": "Unilateral Sanctions & Export Controls vs. Third-Country Arbitrage Leakage",
+      "origin": "expanded_alpha",
+      "domain": "geopolitics_macro",
+      "levels": [
+        "state",
+        "firm"
+      ],
+      "apparent_story": "Announcing headline sanctions or export bans swiftly starves the targeted adversary's industrial and military economy.",
+      "true_desire_fear": {
+        "desire": "Domestic political leaders need visible, decisive retaliation narratives without paying the political price of direct military escalation.",
+        "fear": "Fear of looking weak domestically; yet unless a sanction locks a true single-source physical choke point (like EUV lithography), high arbitrage spreads immediately mobilize third-country brokers, shadow fleets, and shell transshippers."
+      },
+      "cancellation_type": "adaptive_leakage",
+      "net_lift_score": -0.15,
+      "governing_laws": [
+        "choke-point",
+        "brokers",
+        "story-shield",
+        "entry-cuts-toll",
+        "price-scatter"
+      ],
+      "candidate_missing_laws": [
+        "adaptive-arbitrage-leakage"
+      ],
+      "empirical_evidence": [
+        "Felbermayr et al. (2020, European Economic Review): Comprehensive unilateral sanctions frequently lose effectiveness over 2-4 years via trade rerouting unless backed by multilateral physical choke-point enforcement."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-27a",
+          "claim": "Non-chokepoint dual-use commodity and chip transshipments via third-country hubs remain >= 30% above pre-sanction baselines through 2027, whereas singular EUV/sub-3nm foundry chokepoints hold.",
+          "horizon": "2027-12-31",
+          "prior_prob": 0.81,
+          "settlement_source": "UN Comtrade / BIS enforcement & customs mirror-trade statistics"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-28-sovereign-debt-fiscal-dominance-story",
+      "title": "Sovereign Deficit Pledges vs. Electoral Present-Bias & Fiscal Dominance",
+      "origin": "expanded_alpha",
+      "domain": "geopolitics_macro",
+      "levels": [
+        "state"
+      ],
+      "apparent_story": "Major democracies will smoothly return to balanced budgets via bipartisan spending restraint once temporary emergencies pass.",
+      "true_desire_fear": {
+        "desire": "Elected leaders maximize next-cycle electoral survival by preserving entitlement checks, tax breaks, and defense budgets today.",
+        "fear": "Immediate voter backlash against visible austerity dominates long-horizon debt math—so states predictably choose gradual currency debasement, financial repression, and higher nominal growth over explicit default or entitlement cuts."
+      },
+      "cancellation_type": "asymmetric_omission_bias",
+      "net_lift_score": -0.35,
+      "governing_laws": [
+        "debt-spiral",
+        "present-bias",
+        "leader-survival",
+        "money-prices",
+        "status-quo-inertia"
+      ],
+      "candidate_missing_laws": [
+        "bureaucratic-liability-aversion"
+      ],
+      "empirical_evidence": [
+        "Reinhart & Sbrancia (2015, Economic Policy): Post-war advanced economies liquidated sovereign debt overhangs predominantly through negative real interest rates and financial repression rather than primary surpluses."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-28a",
+          "claim": "US federal primary deficit remains >= 3.0% of GDP in FY2027 and FY2028 regardless of congressional deficit-hawk rhetoric.",
+          "horizon": "2028-10-31",
+          "prior_prob": 0.86,
+          "settlement_source": "US Treasury Final Monthly Treasury Statement / CBO"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-29-remote-work-autonomy-vs-visibility-tax",
+      "title": "Return-to-Office Culture Mandates vs. Remote Visibility & Promotion Tax",
+      "origin": "expanded_alpha",
+      "domain": "labor_credentials",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "RTO mandates are strictly about spontaneous innovation and mentorship; fully remote mandates are strictly about higher individual output.",
+      "true_desire_fear": {
+        "desire": "Workers fiercely value commute-free time autonomy (~8% implicit pay equivalent); executives value observable presence, tacit loyalty, and effortless soft layoffs via RTO attrition.",
+        "fear": "Executives fear loss of control and slack; remote workers underestimate the hidden Dunbar-visibility tax—receiving fewer promotions and lower mentorship unless work is measured purely by shipped output."
+      },
+      "cancellation_type": "benefit_negative_cancellation",
+      "net_lift_score": 0.04,
+      "governing_laws": [
+        "agent-owner",
+        "reputation",
+        "status-quo-inertia",
+        "signalling",
+        "gossip-ostracism"
+      ],
+      "candidate_missing_laws": [
+        "survivorship-visibility-skew"
+      ],
+      "empirical_evidence": [
+        "Bloom, Han & Liang (2024, Nature): Hybrid (2 days remote) achieved zero productivity loss and cut quit rates 33%, whereas Emanuel, Harrington & Pallais (2023) found remote engineers received less feedback and slower career progression."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-29a",
+          "claim": "Structured hybrid (2-3 days in office) remains the dominant equilibrium (>55% of large US knowledge employers) through 2028, while fully remote non-executive employees experience lower annual promotion rates than in-office peers.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.81,
+          "settlement_source": "WFH Research (Bloom/Barrero/Davis) & Live Data Technologies promotion studies"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-30-dating-app-choice-overload-fatigue",
+      "title": "Swipe Dating Apps: Optionality Illusion Cancelled by Asymmetric Burnout",
+      "origin": "expanded_alpha",
+      "domain": "consumer_demographics",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Algorithmic swipe dating apps optimize compatibility and make finding a long-term partner faster and happier.",
+      "true_desire_fear": {
+        "desire": "Low-friction access to an infinite mate pool and quick validation dopamine from matches—while platforms monetize prolonged search via boost/super-like subscriptions.",
+        "fear": "Fear of settling too early ('the next swipe might be better') meets steep Bateman/male-skew match concentration, producing burnout, ghosting, and rising loneliness that cancels the promise of connection."
+      },
+      "cancellation_type": "benefit_negative_cancellation",
+      "net_lift_score": -0.22,
+      "governing_laws": [
+        "matching-market",
+        "bateman",
+        "male-reproductive-skew",
+        "two-sided-price",
+        "reward-learning"
+      ],
+      "candidate_missing_laws": [
+        "hedonic-adaptation",
+        "attention-fragmentation-fatigue"
+      ],
+      "empirical_evidence": [
+        "Pew Research (2023-2025) & Match Group filings: High swipe-app fatigue and declining paid Tinder user counts alongside rising Gen-Z preference for offline/curated social clubs.",
+        "Bruch & Newman (2018, Science Advances): Online dating messages skew heavily toward top-decile desirability profiles."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-30a",
+          "claim": "Legacy pure-swipe dating app paying user counts remain flat or decline YoY in 2027 while offline run-clubs, supper-clubs, and curated social-event platforms grow revenue >= 25% YoY.",
+          "horizon": "2027-12-31",
+          "prior_prob": 0.77,
+          "settlement_source": "Match Group / Bumble 10-K filings & Eventbrite/Partiful growth reports"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-31-energy-transition-grid-physics-collision",
+      "title": "Corporate 100% Renewable Claims Colliding With AI Dispatchable Megawatt Physics",
+      "origin": "expanded_alpha",
+      "domain": "energy_infrastructure",
+      "levels": [
+        "firm",
+        "state"
+      ],
+      "apparent_story": "Big Tech will scale multi-gigawatt AI superclusters rapidly while staying 100% carbon-free through standard wind/solar PPAs.",
+      "true_desire_fear": {
+        "desire": "Hyperscalers race for immediate 24/7 firm power (nuclear restarts, natural gas turbines, behind-the-meter generation) to avoid losing the AI compute race, while preserving green ESG narratives via paper RECs.",
+        "fear": "Fear of power-capped GPU stranding; physical transformer lead times, gas turbine backlogs, and nuclear licensing enforce non-negotiable thermodynamic clocks that override press releases."
+      },
+      "cancellation_type": "physics_vs_story_collision",
+      "net_lift_score": -0.25,
+      "governing_laws": [
+        "choke-point",
+        "weak-link",
+        "rebound",
+        "story-shield",
+        "price-of-thought",
+        "compute-growth"
+      ],
+      "candidate_missing_laws": [
+        "performative-compliance-theater",
+        "bureaucratic-liability-aversion"
+      ],
+      "empirical_evidence": [
+        "PJM capacity auction prices surged >800% in 2024-2026 as datacenter demand collided with thermal retirements.",
+        "GE Vernova & Siemens Energy gas-turbine order backlogs stretched past 2029."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-31a",
+          "claim": "US natural-gas behind-the-meter or utility firm-power contracts supply >= 50% of newly energized >100MW US AI datacenter load brought online in 2027-2028 (ahead of new SMRs).",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.85,
+          "settlement_source": "EIA Electric Power Annual / FERC filings / hyperscaler CapEx disclosures"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-32-pharma-glp1-desire-override-vs-willpower-myth",
+      "title": "GLP-1 Biochemical Desire Override vs. The Moral Willpower Self-Help Story",
+      "origin": "expanded_alpha",
+      "domain": "self_help_psychology",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Weight management and addiction control are fundamentally tests of moral character, discipline books, and willpower coaching.",
+      "true_desire_fear": {
+        "desire": "Ultra-processed food engineers hijack ancient dopamine/opioid caloric-scarcity circuits (`food` drive); conscious willpower fights a losing war against hormonal hunger signals.",
+        "fear": "Moralizing obesity fuels endless self-help guilt cycles, whereas direct biochemical modulation (GLP-1/GIP agonists) flips the upstream `hormone-state-switch` and produces repeatable 15-22% body-weight reductions—proving physical mechanism dominates narrative willpower."
+      },
+      "cancellation_type": "mechanism_beats_story",
+      "net_lift_score": 0.62,
+      "governing_laws": [
+        "hormone-state-switch",
+        "homeostasis",
+        "present-bias",
+        "reward-learning",
+        "story-shield"
+      ],
+      "candidate_missing_laws": [
+        "hedonic-adaptation"
+      ],
+      "empirical_evidence": [
+        "Wilding et al. (2021, NEJM) & Jastreboff et al. (2022, NEJM): Semaglutide/tirzepatide achieved 14.9%-20.9% mean weight loss vs 2.4%-3.1% for intensive lifestyle/willpower counseling alone."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-32a",
+          "claim": "US adult obesity prevalence continues declining sequentially in 2027-2028 CDC/NHANES releases alongside sustained declines in ultra-processed snack volume per GLP-1 household.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.8,
+          "settlement_source": "CDC NHANES / Circana & Numerator household grocery panels"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-33-media-fear-premium-dread-risk",
+      "title": "Breaking-News Dread Risk & Tail-Catastrophe Overpricing in Markets",
+      "origin": "expanded_alpha",
+      "domain": "media_attention",
+      "levels": [
+        "firm",
+        "person",
+        "state"
+      ],
+      "apparent_story": "Cable news, X breaking accounts, and doom newsletters highlight imminent collapses proportionally to objective actuarial probability.",
+      "true_desire_fear": {
+        "desire": "Publishers maximize ad/subscription revenue because vivid, rare mortal threats (`murder`, `ruin`, `conquered`) trigger instant amygdala/cortisol capture.",
+        "fear": "Consumers conflate headline vividness (`availability-bias`) with probability (`tail-overweight`), chronically overpaying for dramatic short-term geopolitical/crash 'YES' contracts while under-hedging slow chronic risks."
+      },
+      "cancellation_type": "tail_fantasy_extraction",
+      "net_lift_score": -0.26,
+      "governing_laws": [
+        "availability-bias",
+        "tail-overweight",
+        "hormone-state-switch",
+        "loss-aversion",
+        "signal-detection"
+      ],
+      "candidate_missing_laws": [
+        "attention-fragmentation-fatigue",
+        "survivorship-visibility-skew"
+      ],
+      "empirical_evidence": [
+        "Gigerenzer (2006, Risk Analysis): Vivid dread risk after 9/11 shifted travelers from flying to driving, causing ~1,595 excess highway fatalities in 12 months.",
+        "CausalityIndex 2026 OOS Replay: Geopolitics domain achieved -5.78% Brier improvement (-0.00971) by discounting availability/tail-overweight inflation."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-33a",
+          "claim": "Short-horizon (<= 30d) vivid geopolitical-escalation 'YES' contracts priced in the 0.12-0.38 range on Polymarket continue resolving 'NO' at rates materially higher than raw implied market odds through 2028.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.79,
+          "settlement_source": "CausalityIndex public Polymarket OOS geopolitics ledger"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-34-open-source-margin-compression-wedge",
+      "title": "Closed Frontier AI API Lock-In vs. Open-Weight Margin Inversion",
+      "origin": "expanded_alpha",
+      "domain": "ai_enterprise",
+      "levels": [
+        "firm",
+        "swarm"
+      ],
+      "apparent_story": "Frontier model APIs enjoy permanent natural-monopoly gross margins because training costs keep rising exponentially.",
+      "true_desire_fear": {
+        "desire": "Application builders want 80% SaaS gross margins and data sovereignty, routing 85%+ of structured/routine tasks to fast local or open-weight models while escalating only the hardest 5-15% to frontier reasoning APIs.",
+        "fear": "Closed labs face rapid distillation and 6-month capability catch-up (`learning-curve`, `entry-cuts-toll`), forcing value capture upstream to silicon/power and downstream to proprietary context graphs, verification harnesses, and customer distribution (`complementary-assets`)."
+      },
+      "cancellation_type": "margin_compression_wedge",
+      "net_lift_score": 0.44,
+      "governing_laws": [
+        "learning-curve",
+        "margin-fade",
+        "entry-cuts-toll",
+        "price-of-thought",
+        "scaling-laws"
+      ],
+      "candidate_missing_laws": [
+        "reflexive-crowding-decay"
+      ],
+      "empirical_evidence": [
+        "Teece (1986, Research Policy): When core tech diffuses quickly, durable profit accrues to owners of specialized complementary assets rather than raw model inventors.",
+        "OpenRouter 2026 telemetry & expert_predictions.json: Open-weight share surged from <30% to >60% with ~80% vs 25% application gross margins."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-34a",
+          "claim": "Blended per-million-token pricing for frontier-equivalent intelligence drops >= 65% from Dec 2026 levels by Dec 2028 while open-weight router share stays >= 60%.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.85,
+          "settlement_source": "Artificial Analysis / OpenRouter public pricing & share indices"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-35-multi-agent-echo-chamber-conformity",
+      "title": "Homogeneous Multi-Agent LLM Debate vs. Independent Verification Ground Truth",
+      "origin": "expanded_alpha",
+      "domain": "ai_enterprise",
+      "levels": [
+        "swarm"
+      ],
+      "apparent_story": "Spawning 5 instances of the same frontier LLM to 'debate' each other reliably eliminates hallucinations and yields wisdom-of-crowds accuracy.",
+      "true_desire_fear": {
+        "desire": "Engineering teams want a plug-and-play accuracy boost without building deterministic verifiers, calibrated System-One models, or human-audited ground-truth loops.",
+        "fear": "Because homogeneous copies share identical training-data blindspots, ungrounded debate often amplifies persuasive wrong majorities (`same-model-debate-conformity`) while burning 5x tokens—cancelling net reliability gains unless paired with distinct architectures + deterministic checks."
+      },
+      "cancellation_type": "benefit_negative_cancellation",
+      "net_lift_score": -0.14,
+      "governing_laws": [
+        "crowd-forecast",
+        "confirmation-filter",
+        "error-threshold",
+        "signal-detection",
+        "watch-enough"
+      ],
+      "candidate_missing_laws": [
+        "identity-protective-cognition",
+        "performative-compliance-theater"
+      ],
+      "empirical_evidence": [
+        "Huang et al. (2024, ICLR): Intrinsic LLM self-correction without external verifier feedback frequently degrades initial accuracy.",
+        "why-2 Docs/theory/THEORY-5.md §5 & arXiv:2612.33933: Pairing distinct architectures + small human-audited ground-truth samples cuts estimator variance 53%."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-35a",
+          "claim": "Across 2027-2028 production agent reliability benchmarks, hybrid deterministic-verifier + heterogeneous System-One architectures outperform homogeneous same-model debate on accuracy-per-dollar by >= 2x.",
+          "horizon": "2028-06-30",
+          "prior_prob": 0.86,
+          "settlement_source": "SWE-bench / TAU-bench / enterprise agent evaluation leaderboards"
+        }
+      ],
+      "review_status": "pending_hitl"
+    },
+    {
+      "id": "case-36-social-proof-cascade-reversal-in-bubbles",
+      "title": "Meme Assets, Viral Brands & Fragile Information-Cascade Reversals",
+      "origin": "expanded_alpha",
+      "domain": "prediction_markets_finance",
+      "levels": [
+        "person",
+        "firm"
+      ],
+      "apparent_story": "Explosive viral inflows into meme tokens, hype consumer brands, or thematic equities prove permanent network-effect dominance.",
+      "true_desire_fear": {
+        "desire": "Late entrants substitute observed crowd price momentum for independent verification, expecting to exit to a greater fool before music stops.",
+        "fear": "Because marginal holders possess zero fundamental conviction, the moment new inflow velocity plateaus, the exact same social-proof cascade reverses violently—erasing 60-90% of peak gains in weeks."
+      },
+      "cancellation_type": "reflexive_boom_bust",
+      "net_lift_score": -0.38,
+      "governing_laws": [
+        "follower-growth",
+        "adoption-curve",
+        "availability-bias",
+        "loss-aversion",
+        "random-walk-prices"
+      ],
+      "candidate_missing_laws": [
+        "social-proof-cascade-reversal",
+        "narrative-reflexivity-boom-bust"
+      ],
+      "empirical_evidence": [
+        "Bikhchandani, Hirshleifer & Welch (1992, JPE): Informational cascades are simultaneously rapid and inherently fragile to small public shocks.",
+        "Auer et al. (2023, BIS WP 1049): Across 95 countries, retail crypto inflows peaked at local price highs and realized median losses."
+      ],
+      "falsifiable_predictions": [
+        {
+          "id": "sp-36a",
+          "claim": "Top-decile retail social-mention velocity meme/thematic assets with negative operating cash flow underperform broad index benchmarks over the subsequent 12 months in 2027-2028.",
+          "horizon": "2028-12-31",
+          "prior_prob": 0.8,
+          "settlement_source": "CRSP / CoinGecko / public ETF factor return data"
+        }
+      ],
+      "review_status": "pending_hitl"
+    }
+  ],
+  "candidate_missing_laws": [
+    {
+      "id": "hedonic-adaptation",
+      "name": "Hedonic Adaptation & Regimen-Stress Cancellation",
+      "proposed_era": "nerves",
+      "equation_latex": "\\Delta W(t) = A_0 e^{-t/\\tau_a} - \\kappa S_{\\text{regimen}}(t) \\to \\approx 0",
+      "mechanism": "Subjective daily wellbeing rapidly reverts toward an individual homeostatic setpoint (time constant tau_a ~ 2-12 weeks). When self-improvement, wellness, or tracking rituals introduce maintenance anxiety or comparison stress (kappa * S_regimen), positive placebo reassurance and negative neurotic friction cancel out to near-zero net daily lift—yet repeat spending persists because consumers buy the anticipation spike.",
+      "falsifiable_test": "Track longitudinal daily ecological-momentary-assessment (EMA) wellbeing before, 2 weeks after, and 6 months after purchasing commercial wellness/self-help/wearable programs; net lift at 6 months collapses to <= 0.10 SD despite positive purchase-day surge.",
+      "linked_storyline_count": 7,
+      "linked_storyline_ids": [
+        "case-03-fantasy-self-improvement",
+        "case-06-longevity-youth-fear-homeostasis",
+        "case-12-productivity-tool-procrastination-loop",
+        "case-14-diet-and-fitness-yo-yo-homeostasis",
+        "case-23-attention-fragmentation-dopamine-cancellation",
+        "case-30-dating-app-choice-overload-fatigue",
+        "case-32-pharma-glp1-desire-override-vs-willpower-myth"
+      ],
+      "discovery_status": "hitl_review"
+    },
+    {
+      "id": "bureaucratic-liability-aversion",
+      "name": "Asymmetric Commission vs. Omission Liability Gridlock",
+      "proposed_era": "actors",
+      "equation_latex": "U_{\\text{official}} = -L_{\\text{commission}} \\cdot P(\\text{visible fault}) - \\epsilon \\cdot L_{\\text{omission}}, \\quad \\epsilon \\ll 1",
+      "mechanism": "Institutional decision-makers face severe career penalties for visible errors of commission and near-zero personal penalties for invisible errors of omission, systematically biasing bureaucracies toward delay, committee sign-off, and external blame-shield consultants.",
+      "falsifiable_test": "Track permitting approval latencies and consulting spend vs decision-maker personal upside share across public and large corporate organizations.",
+      "linked_storyline_count": 6,
+      "linked_storyline_ids": [
+        "case-07-consulting-diligence-shield",
+        "case-15-ai-wrapper-productivity-theater",
+        "case-20-bureaucratic-liability-aversion-gridlock",
+        "case-25-security-and-compliance-check-the-box-theater",
+        "case-28-sovereign-debt-fiscal-dominance-story",
+        "case-31-energy-transition-grid-physics-collision"
+      ],
+      "discovery_status": "hitl_review"
+    },
+    {
+      "id": "moral-licensing-cancellation",
+      "name": "Moral & Self-Improvement Identity Licensing Cancellation",
+      "proposed_era": "tribes",
+      "equation_latex": "E_{\\text{realized}} = E_{\\text{baseline}} \\cdot (1 - \\lambda \\cdot I_{\\text{symbolic}})",
+      "mechanism": "Symbolic identity purchases (buying a self-help book/podcast, carbon offset, gym subscription, or organizing a productivity template) prematurely trigger identity-reward satisfaction, licensing lower real-world persistence or higher offsetting indulgence—cancelling the advertised end result.",
+      "falsifiable_test": "Randomized disclosure/symbolic-purchase interventions (buying a goal-aligned badge/course vs private unannounced commitment) show reduced hours of actual effort or offsetting consumption (lambda in [0.15, 0.45]).",
+      "linked_storyline_count": 6,
+      "linked_storyline_ids": [
+        "case-03-fantasy-self-improvement",
+        "case-06-longevity-youth-fear-homeostasis",
+        "case-10-altruism-witness-and-strategic-aid",
+        "case-12-productivity-tool-procrastination-loop",
+        "case-13-green-esg-moral-licensing",
+        "case-14-diet-and-fitness-yo-yo-homeostasis"
+      ],
+      "discovery_status": "hitl_review"
+    },
+    {
+      "id": "performative-compliance-theater",
+      "name": "Performative Compliance Proxy Displacement",
+      "proposed_era": "actors",
+      "equation_latex": "R_{\\text{actual}} = R_0 \\cdot \\exp(-\\eta \\cdot \\text{RealControls}) \\perp \\text{PaperBadges}",
+      "mechanism": "Once an external badge (SOC-2, ESG score, REC certificate, AI-seat count) suffices to satisfy boards, buyers, or regulators, organizations optimize the cheap auditable proxy rather than costly underlying physical/engineering risk reduction.",
+      "falsifiable_test": "Compare real incident/emissions/output rates between badge-only adopters and firms implementing verifiable physical or deterministic controls.",
+      "linked_storyline_count": 6,
+      "linked_storyline_ids": [
+        "case-07-consulting-diligence-shield",
+        "case-13-green-esg-moral-licensing",
+        "case-15-ai-wrapper-productivity-theater",
+        "case-25-security-and-compliance-check-the-box-theater",
+        "case-31-energy-transition-grid-physics-collision",
+        "case-35-multi-agent-echo-chamber-conformity"
+      ],
+      "discovery_status": "hitl_review"
+    },
+    {
+      "id": "attention-fragmentation-fatigue",
+      "name": "Attention Fragmentation & Dopamine-Cortisol Exhaustion",
+      "proposed_era": "nerves",
+      "equation_latex": "C_{\\text{working}} = C_0 \\cdot \\exp(-\\beta \\cdot f_{\\text{switch}})",
+      "mechanism": "Rapid algorithmic context switching delivers micro-dopamine anticipation spikes while depleting prefrontal working memory and elevating social-comparison/threat cortisol—producing a net negative cognitive and mood balance after 'relaxing' feed sessions.",
+      "falsifiable_test": "Measure working-memory test scores and salivary cortisol/self-reported energy immediately before and after 20 minutes of algorithmic short-form feeds vs offline rest.",
+      "linked_storyline_count": 4,
+      "linked_storyline_ids": [
+        "case-11-storytelling-hormones-and-biases",
+        "case-23-attention-fragmentation-dopamine-cancellation",
+        "case-30-dating-app-choice-overload-fatigue",
+        "case-33-media-fear-premium-dread-risk"
+      ],
+      "discovery_status": "hitl_review"
+    },
+    {
+      "id": "reflexive-crowding-decay",
+      "name": "Reflexive Public-Signal Crowding & Alpha Inversion",
+      "proposed_era": "markets",
+      "equation_latex": "\\alpha(c) = \\alpha_0 \\cdot \\left(1 - \\frac{c}{c^*}\\right)",
+      "mechanism": "Any publicly observable predictive signal or software wedge loses marginal return linearly with capital/adoption crowding c, inverting into a negative-return anti-signal once c > c* because late entrants pay front-run execution costs.",
+      "falsifiable_test": "Measure out-of-sample Sharpe/Brier return of public signals pre- vs post-wide publication/API commoditization; expected drop >= 50% and inversion above crowding threshold.",
+      "linked_storyline_count": 4,
+      "linked_storyline_ids": [
+        "case-04-ad-asymmetry-to-agentic-shift",
+        "case-16-partisan-prediction-market-wish-betting",
+        "case-18-crowded-quant-and-twitter-alpha-decay",
+        "case-34-open-source-margin-compression-wedge"
+      ],
+      "discovery_status": "hitl_review"
+    },
+    {
+      "id": "social-proof-cascade-reversal",
+      "name": "Fragile Information-Cascade Reversal",
+      "proposed_era": "markets",
+      "equation_latex": "P(\\text{unwind}) \\propto 1 - \\bar{c}_{\\text{fundamental}}",
+      "mechanism": "When asset/brand adoption is driven primarily by observed momentum rather than private fundamental conviction (c_fundamental -> 0), the resulting information cascade reverses asymmetrically faster than it built once marginal inflows stall.",
+      "falsifiable_test": "Measure drawdown speed (peak-to-trough half-life) of high-retail-momentum, negative-cash-flow assets vs fundamentals-anchored peers.",
+      "linked_storyline_count": 4,
+      "linked_storyline_ids": [
+        "case-08-wealth-fantasy-betting-crypto",
+        "case-18-crowded-quant-and-twitter-alpha-decay",
+        "case-26-vc-valuation-narrative-reflexivity",
+        "case-36-social-proof-cascade-reversal-in-bubbles"
+      ],
+      "discovery_status": "hitl_review"
+    },
+    {
+      "id": "survivorship-visibility-skew",
+      "name": "Survivorship Visibility Skew & Perceived Base-Rate Distortion",
+      "proposed_era": "tribes",
+      "equation_latex": "\\hat{p}_{\\text{perceived}} = \\frac{p_{\\text{true}} \\cdot V_{\\text{win}}}{p_{\\text{true}} V_{\\text{win}} + (1 - p_{\\text{true}}) V_{\\text{fail}}}, \\quad V_{\\text{win}} \\gg V_{\\text{fail}}",
+      "mechanism": "Media, platforms, and social circles broadcast extreme winners at orders of magnitude higher visibility than silent failures (V_win >> V_fail), causing observers to wildly overestimate unconditional success odds and over-invest in negative-EV variance.",
+      "falsifiable_test": "Compare retail participant stated win probabilities against actual platform-level net winner fractions across sports betting, creator economies, and VC startups.",
+      "linked_storyline_count": 4,
+      "linked_storyline_ids": [
+        "case-08-wealth-fantasy-betting-crypto",
+        "case-24-survivorship-founder-myth-bias",
+        "case-29-remote-work-autonomy-vs-visibility-tax",
+        "case-33-media-fear-premium-dread-risk"
+      ],
+      "discovery_status": "hitl_review"
+    },
+    {
+      "id": "narrative-reflexivity-boom-bust",
+      "name": "Narrative Reflexivity & Marginal-Inflow Reversal",
+      "proposed_era": "markets",
+      "equation_latex": "\\frac{dV}{dt} = k_1 F_{\\text{inflow}}(V) - k_2 D_{\\text{depreciation}}(V)",
+      "mechanism": "Rising narrative valuations directly improve fundamentals temporarily by lowering cost of capital and attracting top talent; once marginal capital inflows fall below physical depreciation/burn, the feedback loop flips sign violently.",
+      "falsifiable_test": "Compare default/markdown rates of debt-financed boom-vintage infrastructure cohorts vs cash-funded cohorts 24-48 months post-peak.",
+      "linked_storyline_count": 3,
+      "linked_storyline_ids": [
+        "case-17-ceo-keynote-story-shield-horizon-stretch",
+        "case-26-vc-valuation-narrative-reflexivity",
+        "case-36-social-proof-cascade-reversal-in-bubbles"
+      ],
+      "discovery_status": "hitl_review"
+    },
+    {
+      "id": "synthetic-scarcity-status-tax",
+      "name": "Synthetic Scarcity Status Tax",
+      "proposed_era": "markets",
+      "equation_latex": "P_{\\text{status}} = P_{\\text{utility}} \\cdot \\left(1 + \\theta \\cdot \\ln\\frac{N_{\\text{demand}}}{Q_{\\text{quota}}}\\right)",
+      "mechanism": "Throttling supply below clearing quantity Q_quota transforms an easily reproducible good into a legible rank badge, generating super-normal margins that evaporate immediately if supply is expanded to meet mass demand.",
+      "falsifiable_test": "Track gross-margin divergence between quota-capped luxury SKUs and volume-expanded peer brands over 8-quarter windows.",
+      "linked_storyline_count": 3,
+      "linked_storyline_ids": [
+        "case-02-high-col-metro-mate-market",
+        "case-05-luxury-peer-status-signalling",
+        "case-22-synthetic-scarcity-drop-economy"
+      ],
+      "discovery_status": "hitl_review"
+    },
+    {
+      "id": "credential-inflation-arms-race",
+      "name": "Positional Credential Inflation & Unforgeable Signal Reversion",
+      "proposed_era": "civilisation",
+      "equation_latex": "S_{\\text{signal}} \\propto \\frac{C_{\\text{forge}}}{C_{\\text{verify}}}",
+      "mechanism": "When technology collapses the cost of forging a credential (degrees, polished resumes, certificates), positional escalation drives everyone to spend more for zero aggregate rank gain until selectors abandon the cheap signal for high-cost unforgeable proofs (referrals, live trials, statutory moats).",
+      "falsifiable_test": "Measure conversion-rate decay of AI-generatable application signals vs referral/trial-work signals across 2024-2028 hiring funnels.",
+      "linked_storyline_count": 2,
+      "linked_storyline_ids": [
+        "case-01-elite-university-sorting",
+        "case-21-credential-inflation-arms-race"
+      ],
+      "discovery_status": "hitl_review"
+    },
+    {
+      "id": "identity-protective-cognition",
+      "name": "Identity-Protective Cognition Under Financial Stakes",
+      "proposed_era": "tribes",
+      "equation_latex": "\\Delta \\text{logit}(p_{\\text{stated}}) = \\gamma \\cdot s_{\\text{tribe}} \\cdot (1 + \\alpha \\cdot \\text{salience})",
+      "mechanism": "When a belief signals tribal allegiance, higher cognitive effort or modest financial stakes do not force Bayesian convergence—agents instead rationalize their in-group prior, generating persistent directional skew in political prediction markets.",
+      "falsifiable_test": "Compare pre-election venue prices stratified by trader-base demographic skew against cross-venue institutional polls; partisan skew predicts signed Brier error systematically.",
+      "linked_storyline_count": 2,
+      "linked_storyline_ids": [
+        "case-16-partisan-prediction-market-wish-betting",
+        "case-35-multi-agent-echo-chamber-conformity"
+      ],
+      "discovery_status": "hitl_review"
+    },
+    {
+      "id": "regulatory-capture-moat",
+      "name": "Compliance Fixed-Cost Regulatory Capture Moat",
+      "proposed_era": "actors",
+      "equation_latex": "\\text{EntryRate} \\propto \\left(1 + \\frac{C_{\\text{compliance}}}{R_{\\text{entrant}}}\\right)^{-\\beta}",
+      "mechanism": "Incumbents welcome fixed compliance, permitting, or licensing costs packaged in public-safety story shields because fixed costs are negligible as a share of incumbent revenue but lethal to small entrants.",
+      "falsifiable_test": "Cross-jurisdiction comparison of startup entry rates and incumbent Herfindahl concentration before and after fixed-cost licensing mandates.",
+      "linked_storyline_count": 2,
+      "linked_storyline_ids": [
+        "case-09-nimby-zoning-asset-shield",
+        "case-19-regulatory-safety-moat-capture"
+      ],
+      "discovery_status": "hitl_review"
+    },
+    {
+      "id": "adaptive-arbitrage-leakage",
+      "name": "Adaptive Arbitrage Leakage Around Non-Singular Chokepoints",
+      "proposed_era": "civilisation",
+      "equation_latex": "L(t) = 1 - \\exp\\left(-\\frac{t}{\\tau_{\\text{reroute}}} \\cdot \\frac{\\Delta P}{C_{\\text{broker}}}\\right)",
+      "mechanism": "Restrictions targeting non-singular supply chains create price spreads Delta_P that incentivize third-country brokers and transshipment corridors, causing restriction effectiveness to decay exponentially unless enforced at a single irreplaceable physical choke point.",
+      "falsifiable_test": "Track mirror-trade export surges through neutral hub countries 6-24 months after unilateral sanctions/tariffs vs singular physical choke-point bans (e.g. EUV lithography).",
+      "linked_storyline_count": 1,
+      "linked_storyline_ids": [
+        "case-27-geopolitical-sanctions-bypass-adaptation"
+      ],
+      "discovery_status": "hitl_review"
+    }
+  ],
+  "empirical_ideas_refuted_fell": [
+    {
+      "id": "first-mover",
+      "about": "firm",
+      "name": "The first one wins",
+      "claim": "Whoever opens a market keeps the lead and earns more than those who follow.",
+      "against": "The studies that favoured the first mostly looked at market share; judged by profit or survival the edge is gone, and nearly half of all pioneers failed."
+    },
+    {
+      "id": "grow-at-any-price",
+      "about": "firm",
+      "name": "Grow at any price (blitzscaling)",
+      "claim": "In a new market the firm that grows fastest wins, even at the cost of waste and disorder.",
+      "against": "Famous winners are remembered and the many who burnt out are not; counted together, early growers fail more often and gain nothing for it, platforms most of all. New makers of food that did win a share won it by reaching more towns and shops and by advertising, not by thinner margins (Argente and others, 2025)."
+    },
+    {
+      "id": "good-to-great",
+      "about": "firm",
+      "name": "Good to Great",
+      "claim": "The habits shared by eleven firms that rose from good to great make firms great, and keep them so.",
+      "against": "The eleven were picked from 1,435 for having beaten the market at least threefold over 15 years (almost sevenfold on average), and their habits were read off afterwards; people tend to see virtue in whoever wins (Rosenzweig, 2007)."
+    },
+    {
+      "id": "debt-line",
+      "about": "state",
+      "name": "The line at 90% of output",
+      "claim": "Once a state's debt passes 90% of its yearly output, its growth drops sharply.",
+      "against": "Slow growth raises the debt ratio by itself, so the arrow points at least as much the other way."
+    },
+    {
+      "id": "practice",
+      "about": "person",
+      "name": "Ten thousand hours: practice makes the master",
+      "claim": "What separates the best from the good is almost only how long they have practised on purpose.",
+      "against": "Its defenders say the pooled studies count any practice, not the purposeful kind under a teacher, and get up to 61 per cent from the strict ones; and nobody becomes good without a great deal of it."
+    },
+    {
+      "id": "waiting-for-the-second-sweet",
+      "about": "person",
+      "name": "The child who can wait for the second sweet (marshmallow test)",
+      "claim": "How long a small child waits for a second sweet foretells how well it will do in life.",
+      "against": "The broad trait is real: self-control watched over years does count, also between brothers and sisters. What fell is one sweet on one afternoon as a test."
+    },
+    {
+      "id": "the-pose-of-power",
+      "about": "person",
+      "name": "Two minutes in the pose of power",
+      "claim": "Whoever stands wide and tall for two minutes becomes bolder, down to the hormones, and does better for it.",
+      "against": "That one feels stronger for a moment is borne out by several repeats, and that may be worth something before a talk. What fell are the deeds and the hormones."
+    }
+  ],
+  "empirical_ideas_strong": [
+    {
+      "id": "habit-of-buyers",
+      "about": "firm",
+      "name": "Habit holds buyers",
+      "claim": "Buyers stay with what they first chose even when something better or cheaper is on offer, so early customers are worth a fight."
+    },
+    {
+      "id": "absorptive-capacity",
+      "about": "firm",
+      "name": "It takes knowledge to take in knowledge",
+      "claim": "A firm can use new knowledge from outside only if it already knows something of the field itself."
+    },
+    {
+      "id": "management-practices",
+      "about": "firm",
+      "name": "Plain good management",
+      "claim": "Firms that set targets, follow them up, mend faults quickly and promote by merit are more productive, and teaching this raises output."
+    },
+    {
+      "id": "cash-and-low-debt",
+      "about": "firm",
+      "name": "Cash in hand and little debt when the storm comes",
+      "claim": "When a trade is shaken, firms with cash and little debt take market share from the others."
+    },
+    {
+      "id": "buying-firms",
+      "about": "firm",
+      "name": "Buying other firms seldom pays the buyer",
+      "claim": "On average a firm that buys another gains nothing by it."
+    },
+    {
+      "id": "profits-fade",
+      "about": "firm",
+      "name": "High profits fade",
+      "claim": "Profit far above the ordinary shrinks back towards it within years, in US data by more than a third of the gap each year."
+    },
+    {
+      "id": "growth-rarely-lasts",
+      "about": "firm",
+      "name": "Fast growth rarely lasts",
+      "claim": "Firms that grew fast in the last years are hardly likelier than others to keep growing fast in the next."
+    },
+    {
+      "id": "rebuild-the-work",
+      "about": "firm",
+      "name": "The gain goes to those who rebuild the work",
+      "claim": "A general technique pays the firms that rearrange their work around it, not those that only buy it."
+    },
+    {
+      "id": "robots-first",
+      "about": "firm",
+      "name": "Factories with robots pull ahead",
+      "claim": "Factories that take up robots become more productive and grow, and like factories that do not lose ground to them."
+    },
+    {
+      "id": "friends-in-government",
+      "about": "firm",
+      "name": "Friends in government",
+      "claim": "Firms with ties to politicians live longer and grow more without being better at their trade."
+    },
+    {
+      "id": "working-age",
+      "about": "state",
+      "name": "Many hands, few mouths",
+      "claim": "States grow faster while the share of people of working age rises, and slower once it falls."
+    },
+    {
+      "id": "return-to-average",
+      "about": "state",
+      "name": "Back to the average",
+      "claim": "How fast a state grew in the last ten years says little about the next ten: the fast ones fall back towards the average."
+    },
+    {
+      "id": "hands-heads-capital",
+      "about": "state",
+      "name": "Saving, schooling and hands",
+      "claim": "States that save more, school more and have fewer children grow faster afterwards, until they reach the level that these things allow."
+    },
+    {
+      "id": "where-one-begins",
+      "about": "person",
+      "name": "Where and with whom one grows up",
+      "claim": "The place where a child grows up, and the friends there, shape what it earns as an adult."
+    },
+    {
+      "id": "schooling",
+      "about": "person",
+      "name": "Years at school pay",
+      "claim": "One more year of school raises a person's pay by 5 to 15 per cent a year, and not only because abler people stay on longer."
+    },
+    {
+      "id": "tasks-not-jobs",
+      "about": "person",
+      "name": "Machines take tasks, not whole jobs",
+      "claim": "A machine takes over single tasks; pay rises for people left with the difficult part of the work and falls for people left with the easy part."
+    },
+    {
+      "id": "superstars",
+      "about": "person",
+      "name": "Superstars: the wider the reach, the more the best take",
+      "claim": "When a new technology lets one person serve many more people, the very best earn far more and the merely good earn less or lose their work."
+    },
+    {
+      "id": "luck-and-being-seen",
+      "about": "person",
+      "name": "Luck early on feeds itself: who is seen first wins",
+      "claim": "A small stroke of luck at the start makes later success much more likely, whatever the quality of the work."
+    },
+    {
+      "id": "start-in-a-bad-year",
+      "about": "person",
+      "name": "The year of the first job marks a career",
+      "claim": "Whoever finishes school in a slump earns less for about ten years than those who finished a few years earlier or later."
+    },
+    {
+      "id": "changing-firms",
+      "about": "person",
+      "name": "Who changes firms gets the raise",
+      "claim": "People raise their pay faster by moving to another employer than by staying."
+    },
+    {
+      "id": "judging-in-odds",
+      "about": "person",
+      "name": "Good judgment can be learnt: think in odds, keep score",
+      "claim": "People who start from how often such things happen, think in odds, revise often and keep score foresee better than experts, and this can be taught."
+    },
+    {
+      "id": "one-person-with-a-machine",
+      "about": "person",
+      "name": "What a thinking machine adds to one person's work",
+      "claim": "One person with a thinking machine does more and better work at once, and those who know least gain most."
+    },
+    {
+      "id": "losing-ones-trade",
+      "about": "person",
+      "name": "What it costs to lose one's job or one's trade",
+      "claim": "Who is pushed out of a long-held job earns clearly less for many years, most of all when the trade itself has moved on."
+    },
+    {
+      "id": "country-one-works-in",
+      "about": "person",
+      "name": "The country one works in",
+      "claim": "The same person with the same skill earns several times as much in a rich country as in a poor one, and this weighs more than schooling or effort."
+    },
+    {
+      "id": "the-name-on-the-paper",
+      "about": "person",
+      "name": "Who is let in depends on the name on the paper",
+      "claim": "Of two equal applications, the one from a less favoured group or from an older person is answered less often."
+    }
+  ]
+}

@@ -9,6 +9,7 @@ Agent-ready Python SDK, Model Context Protocol (MCP) proxy, API discovery manife
 - **291 Executable Empirical Laws:** Deterministic law evaluation across 18 eras (physics, biology, economics, and AI) with explicit grades (`law | rule | model | conjecture | fell`) and measured empirical misses.
 - **Supply-Chain Shock Counterfactuals:** 36-month shortage and substitution simulation across `152` global supply-chain nodes with optional custom dependency overlays (`18/21` directional harm backtest).
 - **Market & Forecast Signal Calibration:** Separates narrative noise from structural causality on prediction-market odds and public executive timelines.
+- **Predictive Storylines & Law Discovery:** `36` True-Desire / True-Fear predictive storylines, `165` empirically graded ideas (`25` strong, `7` outright refuted), `14` candidate causal laws under review, and `40` SHA-256-locked 2027–2029 predictions ([`benchmarks/STORYLINES.md`](benchmarks/STORYLINES.md)).
 - **Verifiable Epistemic Honesty:** Every response includes `epistemic_status`, `beats_naive`, and `known_blindspots`, backed by cryptographically pre-registered forecast manifests under [`commitments/`](commitments/) and a [Misses-First Benchmark Leaderboard](benchmarks/LEADERBOARD.md).
 
 ## Quickstart for Agents & Developers

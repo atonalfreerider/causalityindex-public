@@ -36,6 +36,14 @@ def test_public_benchmark_and_discovery_artifacts_present() -> None:
     root = Path(__file__).resolve().parents[1]
     rep = json.loads((root / "benchmarks" / "benchmark_report.json").read_text(encoding="utf-8"))
     assert len(rep["report_sha256"]) == 64
+    s7 = rep["suites"]["7_storylines_empirical_ideas_and_law_discovery"]
+    assert s7["storylines_total"] == 36
+    assert s7["candidate_missing_laws_discovered"] == 14
+    assert s7["y2_empirical_ideas_audited"] == 165
+    st_pub = json.loads((root / "benchmarks" / "storylines_public.json").read_text(encoding="utf-8"))
+    assert st_pub["counts"]["total_storylines"] == 36
+    assert len(st_pub["predictions_commitment_sha256"]) == 64
+    assert (root / "benchmarks" / "STORYLINES.md").exists()
     assert (root / "discovery" / "llms.txt").exists()
     assert (root / "discovery" / ".well-known" / "agent.json").exists()
     assert (root / "discovery" / ".well-known" / "openapi.json").exists()
@@ -48,6 +56,9 @@ def test_no_internal_security_or_architecture_leaks() -> None:
         root / "README.md",
         root / "pyproject.toml",
         root / "benchmarks" / "LEADERBOARD.md",
+        root / "benchmarks" / "STORYLINES.md",
+        root / "benchmarks" / "storylines_public.json",
+        root / "benchmarks" / "benchmark_report.json",
         root / "discovery" / "llms.txt",
         root / "discovery" / "llms-full.txt",
         root / "discovery" / ".well-known" / "agent.json",

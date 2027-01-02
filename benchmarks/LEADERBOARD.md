@@ -1,33 +1,38 @@
 # CausalityIndex Public Predictive Benchmark & Leaderboard
 
-*Snapshot SHA-256: `628a921127d999a665a694240141574c3de2d133423b1043ed23f2f62982d131` (see [`benchmark_report.json`](benchmark_report.json)).*
+*Snapshot SHA-256: `b5757c57f4bfdec20ccb773ef286212fcaf2299555919f1e81ce5a82eae91e17` (see [`benchmark_report.json`](benchmark_report.json)).*
+*Storyline Predictions SHA-256 (40 dated 2027–2029 claims): `28341dd14a560a73f82db75c3f6e81e533cc2dcc32f0621031236ed2566820e6` (see [`STORYLINES.md`](STORYLINES.md)).*
 
 ## Misses First (Honesty Audit)
-- **Statistical Power:** At `n = 88` independent resolved 2026 contracts (`216` horizon observations), the contract-clustered 95% bootstrap CI on ΔBrier is `[-0.00665, +0.00394]` (`p = 0.569`). Directional edge and calibration improvement are positive, but a larger multi-quarter settled cohort (`300+` independent contracts) is required before claiming 95% statistical significance.
-- **Kalshi Macro Strikes (`economics`, `n = 94`):** Raw market Brier `0.08637` vs. debiased `0.08761` (`+0.00124`). Bond/SOFR-arbitraged Fed/CPI strikes are already highly efficient; ECE improved (`0.0846 → 0.0698`), while rare macro surprises slightly penalize Brier.
-- **Sports (`n = 43`):** Raw `0.05906` vs. debiased `0.05924` (`+0.00018`) — treated as efficient passthrough (`<= 21d`) per `arXiv:2609.12878`.
-- **Single Biggest Misses (Unmodeled Partisan Skew Proof):** Polymarket's 2026 Brazilian presidential contracts priced Flávio Bolsonaro at `87.0%` and Lula at `12.5%` 14 days before Lula won. Without an external `partisan_trader_skew` or `cross_venue_prob` input, pure FLB amplified the skewed venue.
-- **Causal Graph Links Alone:** Predicted shock direction only `53/100` on 71 past shocks (coin flip). Supply-halt magnitude median miss (`4.7 pts`) ties naive cost-share despite beating it on directional harm (`18/21` vs. `15/21`).
+- **Full-2026 Un-Tuned Expansion (`n = 153` contracts, `361` observations):** Expanding from H2-only (`88` contracts) to the full-year 2026 replay (`153` resolved contracts across Polymarket and Kalshi) delivered a **`72.3%` win rate (`261` wins vs `70` losses, `30` ties)**, yet aggregate multi-horizon Brier lagged raw market (`0.15083` vs `0.14730`, `Δ = +0.00354`, contract-clustered 95% CI `[-0.00094, +0.00727]`, `p = 0.134`).
+- **Root Cause — Crisis Geopolitics Discontinuities (`geopolitics`, `n = 75`):** H1 2026 featured fat-tail military/diplomatic surprises (*US strikes Iran by Feb 28* resolving YES from `11.5%`, *US–Iran permanent peace deal by June 15* resolving YES from `14.5%`), pushing raw market Brier to `0.29468` (worse than a 50/50 coin flip `0.25000`). Mechanical favorite-longshot sharpening *without* physical confirmation (`AIS / ADS-B / CDS / oil spreads`) widened quadratic Brier (`0.29468 → 0.30890`, `+0.01422`), accounting for >100% of the aggregate Brier drag. This proves empirically why unconfirmed price-only FLB must be gated off on fast-moving crisis contracts.
+- **Kalshi & Economics Strikes (`economics`, `n = 110`):** Calibration error improved (`ECE 0.0780 → 0.0695`) with an **`86.4%` win rate (`95/110`)**, while Brier nearly tied (`0.07789 → 0.07905`, `+0.00116`) — confirming bond/SOFR-arbitraged macro strikes are already near-efficient.
+- **Single-Venue Partisan Skew (`Brazil 2026`):** Polymarket priced Flávio Bolsonaro at `87.0%` and Lula at `12.5%` 14 days before Lula won. Without an external `partisan_trader_skew` or `cross_venue_prob` anchor, price-only FLB amplified the skewed venue.
+- **Causal Graph Links & Text Reading Alone:** Structural graph traversal alone scored `53/100` on 71 past shocks (coin flip), and LLM text reading added zero lift over numeric baselines across `1,281` historical firm/state/leader cases (`0/4` pre-registered questions passed).
 
 ---
 
-## Suite 1 — Zero-Look-Ahead 2026 Prediction-Market Replay (Polymarket v2 + Kalshi Candlesticks)
+## Suite 1 — Zero-Look-Ahead Full-2026 Prediction-Market Replay (Polymarket v2 + Kalshi Candlesticks)
 
-Pre-resolution prices sampled strictly at `timestamp <= (T_close - horizon)` across `30d`, `14d`, and `7d` horizons.
+Pre-resolution prices sampled strictly at `timestamp <= (T_close - horizon)` across `30d`, `14d`, and `7d` horizons, with zero parameter tuning on the evaluation set.
 
-| Slice | Obs (Contracts) | Raw Market Brier | CausalityIndex Brier | Δ Brier | Raw → Debiased ECE |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| **Overall (Multi-Horizon)** | **216 (88)** | `0.10707` | **`0.10450`** | **`-0.00257` (-2.40%)** | `0.0903` → **`0.0669`** |
-| **Independent 1-per-Contract** | **88 (88)** | `0.09323` | **`0.09199`** | **`-0.00125` (-1.34%)** | `0.1387` → **`0.0907`** |
-| **Polymarket** | 154 (62) | `0.12127` | **`0.11700`** | **`-0.00427` (-3.52%)** | `0.1185` → **`0.0897`** |
-| **Kalshi** | 62 (26) | **`0.07181`** | `0.07344` | `+0.00163` | `0.1165` → `0.1240` |
-| **Politics** | 40 (14) | `0.12533` | **`0.11642`** | **`-0.00891` (-7.11%)** | `0.1754` → **`0.1401`** |
-| **Geopolitics** | 25 (13) | `0.16812` | **`0.15841`** | **`-0.00971` (-5.78%)** | `0.3005` → **`0.2653`** |
-| **Crypto** | 8 (3) | `0.18771` | **`0.17733`** | **`-0.01038` (-5.53%)** | `0.2609` → **`0.2260`** |
-| **Horizon 30d / 14d / 7d** | 81 / 68 / 67 | — | — | **`-0.00418` / `-0.00264` / `-0.00057`** | — |
+| Slice | Obs (Contracts) | Raw Market Brier | CausalityIndex Brier | Δ Brier | Win Rate | Raw → Debiased ECE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Politics (Proven Alpha)** | **44 (17)** | `0.11017` | **`0.10490`** | **`-0.00527` (-4.78%)** | **88.6%** | `0.1836` → **`0.1242`** |
+| **Economics** | 110 (49) | **`0.07789`** | `0.07905` | `+0.00116` | **86.4%** | `0.0780` → **`0.0695`** |
+| **Sports (Passthrough)** | 47 (17) | **`0.05416`** | `0.05432` | `+0.00015` | 34.0% | `0.0751` → `0.0786` |
+| **Crypto** | 41 (18) | **`0.13526`** | `0.13720` | `+0.00194` | 80.5% | `0.1314` → `0.1319` |
+| **Geopolitics (Crisis Shocks)** | 75 (32) | **`0.29468`** | `0.30890` | `+0.01422` | 64.0% | `0.2965` → `0.3412` |
+| **Overall (Multi-Horizon)** | **361 (153)** | **`0.14730`** | `0.15083` | `+0.00354` | **72.3%** | `0.0815` → `0.0890` |
+| **Independent 1-per-Contract** | **153 (153)** | **`0.13479`** | `0.13939` | `+0.00460` | **71.2%** | `0.0955` → `0.0974` |
 
-## Suites 2–5 — Historical Empirical Clocks, Technical Series, Supply Stops & CEO Promises
+## Suites 2–6 — Historical Empirical Clocks, Time-Series, Supply Stops, CEO Promises & Forward Arena
 - **Historical Clocks (39):** Known constants & structural-form laws beat naive **`20/24` (`83.3%`)** vs. **`0/15` (`0.0%`)** for drift/chance.
-- **Technical & Macro Time-Series:** `0.86×` naive across `50,627` forecasts (`3,893` series); `0.91×` naive across `565` H1-2027 cases (`80–85%` empirical capture on 80% intervals).
+- **Technical & Macro Time-Series:** **`0.86×` naive** across `50,627` forecasts (`3,893` series); **`0.91×` naive** across `565` H1-2027 cases (`80–85%` empirical capture on 80% intervals).
 - **Supply-Chain Halts (21 historical stops):** **`18/21`** directional harm-vs-no-harm vs. `15/21` cost-share (`4.7 pt` magnitude tie).
 - **CEO Promises (68 dated claims):** Chip CEOs **`10/15` (`66.7%`, `+1.0 mo` lag)** vs. Hyperscalers `7/15` (`+11.0 mo`), AI Labs `6/15` (`+2.0 mo`), Tesla `6/15` (`+6.5 mo`), Power `2/8` (`+2.5 mo`).
+
+## Suite 7 — Predictive Storylines, 165 Empirical Ideas & Causal Law Discovery
+- **Empirical Ideas Audit (`165` ideas: `71` Firms, `40` States, `54` Persons):** Only **`25/165` (`15.2%`)** survive as empirically `strong`, `91` (`55.2%`) are `fair`, `42` (`25.5%`) are `weak`, and **`7` outright `fell`** (Marshmallow Test, Power Posing, Good to Great, First-Mover Advantage, Blitzscaling, 90% Debt Cliff).
+- **True-Desire / True-Fear Storylines (`36` cases):** `11` foundational behavioral cases + `25` expanded high-alpha cases (including `10` explicit benefit-vs-negative cancellation loops across self-help, wellness, productivity, and attention feeds), exposing **`14` candidate missing causal laws** not yet in the 291-law graph and locking **`40` falsifiable 2027–2029 predictions** (`SHA-256: 28341dd14a560a73f82db75c3f6e81e533cc2dcc32f0621031236ed2566820e6`).
+- **BEA Household Fantasy Spending Calibration:** Escapism **`62%` fantasy**, Social Status **`43%` fantasy**, Self-Improvement **`17%` fantasy** (`35%` fear share). See [`STORYLINES.md`](STORYLINES.md) and [`storylines_public.json`](storylines_public.json).

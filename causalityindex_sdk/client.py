@@ -89,3 +89,32 @@ class CausalityIndexClient:
 
     def benchmark_leaderboard(self) -> dict[str, Any]:
         return self._request("GET", "/v1/benchmark/leaderboard")
+
+    def storylines(
+        self,
+        origin: str | None = None,
+        domain: str | None = None,
+        query: str | None = None,
+        limit: int = 50,
+    ) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            "/v1/storylines",
+            params={"origin": origin, "domain": domain, "query": query, "limit": limit},
+        )
+
+    def law_gaps(self, status: str | None = None, era: str | None = None) -> dict[str, Any]:
+        return self._request("GET", "/v1/storylines/law-gaps", params={"status": status, "era": era})
+
+    def empirical_ideas(
+        self,
+        about: str | None = None,
+        grade: str | None = None,
+        query: str | None = None,
+        limit: int = 50,
+    ) -> dict[str, Any]:
+        return self._request(
+            "GET",
+            "/v1/storylines/ideas",
+            params={"about": about, "grade": grade, "query": query, "limit": limit},
+        )
